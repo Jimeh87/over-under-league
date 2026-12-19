@@ -21,7 +21,7 @@ Requires JDK 25 (Spring Boot 4.2; Lombok is wired as an annotation processor in 
 ./mvnw verify                 # Run unit + integration tests (Surefire + Failsafe)
 ```
 
-`ApiContractTest` pins the JSON of `/api/user-scores`, `/api/over-under-teams`, the player-selections report, SPA fallback and actuator endpoints against fixtures in `src/test/resources/api-contract` (JSON is compared by structure and value, so number formatting such as `1.0` vs `1` is not pinned). Re-record deliberately with `./mvnw test -Dtest=ApiContractTest -DrecordContract=true`.
+`ApiContractTest` pins the JSON of `/api/user-scores`, `/api/over-under-teams`, `/api/upcoming-games` (against a stub day of games, `StubSchedule`), the player-selections report, SPA fallback and actuator endpoints against fixtures in `src/test/resources/api-contract` (JSON is compared by structure and value, so number formatting such as `1.0` vs `1` is not pinned). Re-record deliberately with `./mvnw test -Dtest=ApiContractTest -DrecordContract=true`.
 
 ### Frontend (Angular)
 ```bash
@@ -38,17 +38,19 @@ npm run watch   # Watch mode build
 
 ## Architecture
 
-**Data flow:** Angular → `GET /api/user-scores` → `UserScoreController` → `UserStandingsService` combines NBA standings + CSV over/under limits + pace calculation → JSON response rendered in standings table.
+**Data flow:** Angular → `GET /api/user-scores` → `UserScoreController` → `UserStandingsService` combines NBA standings + CSV over/under limits + pace calculation → JSON response rendered in standings table. Below it, the Upcoming Games section calls `GET /api/upcoming-games?date=<viewer's local date>` → `UpcomingGamesController` → `UpcomingGamesService` joins the Bell Media schedule (`NbaScheduleProvider`) with picks and lines and computes what each result is worth per member (`ResultValueCalculator`).
 
 ### Backend packages (`src/main/java/com/overunderleague/`)
 - `core/overunder` — loads per-team over/under values from `over-under-2026.csv` (one CSV per season; the constant in `OverUnderService` picks it)
 - `core/standing` — NBA standings model
 - `core/overunderpace` — pace calculation (how far ahead/behind each team is vs their limit)
 - `core/userscore` — user picks from `user-picks-2026.csv` (constant in `UserPicksService`) and scoring logic
-- `integration/bellmediaclient` — **active standings source**: REST client for `next-gen.sports.bellmedia.ca` (the feed TSN's standings widget uses); no browser needed
+- `integration/bellmediaclient` — **active standings and schedule source**: REST client for `next-gen.sports.bellmedia.ca` (the feed TSN's standings widget uses); no browser needed. Schedule cached 5 minutes per date (`bellMediaSchedule`), standings 60.
 - `integration/nbaclient`, `nbaclient2` — older REST clients for NBA official data (unused)
 - `integration/nbascraper`, `integration/tsnscraper` (+ their `clientbridge` packages, `util/WebDriverFactory`) — Selenium scrapers, **currently excluded from the build**: their dependencies are commented out in `pom.xml` and `maven-compiler-plugin` excludes them (and their tests). Re-enable by following the comment above the commented-out deps in `pom.xml` (deps + `selenium.version`, compiler excludes, scraper lines in `application.properties`, the `tsnStandings` cache, Chromium in the `Dockerfile`). They start Chrome and are memory-heavy.
-- `controller` — REST endpoints (`/api/user-scores`, `/api/over-under-teams`, `/api/reports/player-selections`)
+- `core/schedule` — NBA schedule model (`NbaGame`, `GameState`, `NbaScheduleProvider`)
+- `core/upcominggames` — today's games with each member's stake
+- `controller` — REST endpoints (`/api/user-scores`, `/api/over-under-teams`, `/api/upcoming-games`, `/api/reports/player-selections`)
 - `integration/clientbridge/*` — one adapter + `NbaStandingsProvider` per source, mapping it to `NbaTeamStanding`
 - `configuration` — Spring config including `NbaStandingsProviderConfiguration` (selects which data source to use)
 
@@ -56,7 +58,7 @@ npm run watch   # Watch mode build
 Angular 22 app (standalone components, `@if`/`@for` control flow, Tailwind 4 via `.postcssrc.json`; global styles in `styles.css`) bootstrapped via `main.ts`. Main component is `app/standings` which calls `UserStandingsService`. The `hot-cold-icon` component renders visual over/under pace indicators.
 
 ### Key config
-- `src/main/resources/application.properties` — standings URLs (`app.bellmediaclient.standingsUrl` etc.), scraper headless mode (`app.tsnscraper.headless`, commented out while scrapers are disabled)
+- `src/main/resources/application.properties` — standings and schedule URLs (`app.bellmediaclient.standingsUrl`, `app.bellmediaclient.scheduleUrl` etc.), scraper headless mode (`app.tsnscraper.headless`, commented out while scrapers are disabled)
 - `proxy.conf.json` — dev proxy routes `/api/**` to `localhost:8080`
 
 ### Build integration

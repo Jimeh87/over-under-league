@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-19",
+  "games": [
+    {
+      "broadcast": null,
+      "away": {
+        "backers": [
+          {
+            "userNickname": "Justin",
+            "picks": [
+              {
+                "wager": "UNDER",
+                "teamNickname": "Spurs",
+                "winOverUnder": 60.5
+              }
+            ],
+            "value": 0.74
+          },
+          {
+            "userNickname": "Stu",
+            "picks": [
+              {
+                "wager": "OVER",
+                "teamNickname": "Pacers",
+                "winOverUnder": 44.5
+              }
+            ],
+            "value": 0.46
+          }
+        ],
+        "won": false,
+        "teamNickname": "Pacers"
+      },
+      "statusText": "Q3",
+      "startTime": "2026-12-20T00:30:00Z",
+      "state": "LIVE",
+      "home": {
+        "backers": [
+          {
+            "userNickname": "Landon",
+            "picks": [
+              {
+                "wager": "UNDER",
+                "teamNickname": "Pacers",
+                "winOverUnder": 44.5
+              }
+            ],
+            "value": 0.54
+          },
+          {
+            "userNickname": "Mark",
+            "picks": [
+              {
+                "wager": "OVER",
+                "teamNickname": "Spurs",
+                "winOverUnder": 60.5
+              }
+            ],
+            "value": 0.26
+          }
+        ],
+        "won": false,
+        "teamNickname": "Spurs"
+      }
+    },
+    {
+      "broadcast": null,
+      "away": {
+        "backers": [],
+        "won": false,
+        "teamNickname": "Trail Blazers"
+      },
+      "statusText": null,
+      "startTime": "2026-12-19T23:00:00Z",
+      "state": "SCHEDULED",
+      "home": {
+        "backers": [
+          {
+            "userNickname": "Stu",
+            "picks": [
+              {
+                "wager": "UNDER",
+                "teamNickname": "Trail Blazers",
+                "winOverUnder": 40.5
+              }
+            ],
+            "value": 0.49
+          }
+        ],
+        "won": false,
+        "teamNickname": "Hornets"
+      }
+    },
+    {
+      "broadcast": "TSN+",
+      "away": {
+        "backers": [
+          {
+            "userNickname": "Brennan",
+            "picks": [
+              {
+                "wager": "UNDER",
+                "teamNickname": "Mavericks",
+                "winOverUnder": 33.5
+              }
+            ],
+            "value": 0.41
+          }
+        ],
+        "won": false,
+        "teamNickname": "Bulls"
+      },
+      "statusText": null,
+      "startTime": "2026-12-20T01:00:00Z",
+      "state": "SCHEDULED",
+      "home": {
+        "backers": [
+          {
+            "userNickname": "Mark",
+            "picks": [
+              {
+                "wager": "UNDER",
+                "teamNickname": "Bulls",
+                "winOverUnder": 29.5
+              }
+            ],
+            "value": 0.36
+          }
+        ],
+        "won": false,
+        "teamNickname": "Mavericks"
+      }
+    },
+    {
+      "broadcast": null,
+      "away": {
+        "backers": [
+          {
+            "userNickname": "Stu",
+            "picks": [
+              {
+                "wager": "OVER",
+                "teamNickname": "Grizzlies",
+                "winOverUnder": 29.5
+              }
+            ],
+            "value": 0.64
+          }
+        ],
+        "won": false,
+        "teamNickname": "Grizzlies"
+      },
+      "statusText": "Final",
+      "startTime": "2026-12-19T23:00:00Z",
+      "state": "FINAL",
+      "home": {
+        "backers": [
+          {
+            "userNickname": "Jim",
+            "picks": [
+              {
+                "wager": "OVER",
+                "teamNickname": "Rockets",
+                "winOverUnder": 48.5
+              },
+              {
+                "wager": "UNDER",
+                "teamNickname": "Grizzlies",
+                "winOverUnder": 29.5
+              }
+            ],
+            "value": 0.77
+          }
+        ],
+        "won": true,
+        "teamNickname": "Rockets"
+      }
+    }
+  ]
+}

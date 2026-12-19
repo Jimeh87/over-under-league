@@ -1,7 +1,9 @@
 package com.overunderleague.controller;
 
+import com.overunderleague.core.schedule.NbaScheduleProvider;
 import com.overunderleague.core.standing.NbaStandingsProvider;
 import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -12,14 +14,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.client.ResourceAccessException;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -49,9 +54,13 @@ class ApiContractTest {
 	@MockitoBean
 	private NbaStandingsProvider nbaStandingsProvider;
 
+	@MockitoBean
+	private NbaScheduleProvider nbaScheduleProvider;
+
 	@BeforeEach
 	void stubStandings() {
 		when(nbaStandingsProvider.getStandings()).thenReturn(StubStandings.thirtyTeams());
+		when(nbaScheduleProvider.getGames(LocalDate.of(2026, 12, 19))).thenReturn(StubSchedule.dec19());
 	}
 
 	@Test
@@ -64,6 +73,26 @@ class ApiContractTest {
 	void overUnderTeamsMatchContract() throws Exception {
 		String body = getOk("/api/over-under-teams");
 		JSONAssert.assertEquals(fixture("over-under-teams.json", pretty(body)), body, JSONCompareMode.STRICT);
+	}
+
+	@Test
+	void upcomingGamesMatchContract() throws Exception {
+		String body = getOk("/api/upcoming-games?date=2026-12-19");
+		JSONAssert.assertEquals(fixture("upcoming-games.json", pretty(body)), body, JSONCompareMode.STRICT);
+	}
+
+	@Test
+	void badDateIs400() throws Exception {
+		mockMvc.perform(get("/api/upcoming-games?date=19-12-2026"))
+				.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void scheduleFailureIs503() throws Exception {
+		when(nbaScheduleProvider.getGames(any())).thenThrow(new ResourceAccessException("Bell Media is down"));
+
+		mockMvc.perform(get("/api/upcoming-games?date=2026-12-19"))
+				.andExpect(status().isServiceUnavailable());
 	}
 
 	@Test
@@ -110,8 +139,9 @@ class ApiContractTest {
 				.andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
 	}
 
-	private static String pretty(String jsonArray) throws org.json.JSONException {
-		return new JSONArray(jsonArray).toString(2) + "\n";
+	private static String pretty(String json) throws org.json.JSONException {
+		String trimmed = json.trim();
+		return (trimmed.startsWith("{") ? new JSONObject(trimmed).toString(2) : new JSONArray(trimmed).toString(2)) + "\n";
 	}
 
 	/**
