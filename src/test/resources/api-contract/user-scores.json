@@ -2,8 +2,8 @@
   {
     "teamScores": [
       {
-        "wins": 23,
         "wager": "OVER",
+        "wins": 23,
         "loses": 7,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -13,12 +13,12 @@
         },
         "teamNickname": "Pelicans",
         "team": "PELICANS",
-        "winOverUnder": 28.5,
-        "points": 13
+        "points": 12.6,
+        "winOverUnder": 28.5
       },
       {
-        "wins": 10,
         "wager": "UNDER",
+        "wins": 10,
         "loses": 19,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -28,12 +28,12 @@
         },
         "teamNickname": "Thunder",
         "team": "THUNDER",
-        "winOverUnder": 62.5,
-        "points": 12
+        "points": 12.1,
+        "winOverUnder": 62.5
       },
       {
-        "wins": 12,
         "wager": "UNDER",
+        "wins": 12,
         "loses": 17,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -43,12 +43,12 @@
         },
         "teamNickname": "Heat",
         "team": "HEAT",
-        "winOverUnder": 45.5,
-        "points": 4
+        "points": 4.1,
+        "winOverUnder": 45.5
       },
       {
-        "wins": 22,
         "wager": "UNDER",
+        "wins": 22,
         "loses": 6,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -58,8 +58,8 @@
         },
         "teamNickname": "Pacers",
         "team": "PACERS",
-        "winOverUnder": 44.5,
-        "points": -7
+        "points": -6.8,
+        "winOverUnder": 44.5
       }
     ],
     "temperature": {
@@ -74,8 +74,8 @@
   {
     "teamScores": [
       {
-        "wins": 22,
         "wager": "OVER",
+        "wins": 22,
         "loses": 6,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -85,12 +85,12 @@
         },
         "teamNickname": "Pacers",
         "team": "PACERS",
-        "winOverUnder": 44.5,
-        "points": 7
+        "points": 6.8,
+        "winOverUnder": 44.5
       },
       {
-        "wins": 12,
         "wager": "UNDER",
+        "wins": 12,
         "loses": 18,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -100,12 +100,12 @@
         },
         "teamNickname": "Trail Blazers",
         "team": "TRAIL_BLAZERS",
-        "winOverUnder": 40.5,
-        "points": 3
+        "points": 2.8,
+        "winOverUnder": 40.5
       },
       {
-        "wins": 10,
         "wager": "OVER",
+        "wins": 10,
         "loses": 18,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -115,12 +115,12 @@
         },
         "teamNickname": "Grizzlies",
         "team": "GRIZZLIES",
-        "winOverUnder": 29.5,
-        "points": 0
+        "points": -0.1,
+        "winOverUnder": 29.5
       },
       {
-        "wins": 8,
         "wager": "OVER",
+        "wins": 8,
         "loses": 22,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -130,8 +130,8 @@
         },
         "teamNickname": "Celtics",
         "team": "CELTICS",
-        "winOverUnder": 51.5,
-        "points": -11
+        "points": -10.8,
+        "winOverUnder": 51.5
       }
     ],
     "temperature": {
@@ -141,157 +141,13 @@
       "temperature": "NEUTRAL"
     },
     "userNickname": "Stu",
-    "points": -1
+    "points": -1.3
   },
   {
     "teamScores": [
       {
-        "wins": 11,
-        "wager": "UNDER",
-        "loses": 17,
-        "temperature": {
-          "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": 2,
-          "pointPercentage": 0.2,
-          "temperature": "HOT"
-        },
-        "teamNickname": "Timberwolves",
-        "team": "TIMBERWOLVES",
-        "winOverUnder": 48.5,
-        "points": 6
-      },
-      {
-        "wins": 21,
         "wager": "OVER",
-        "loses": 8,
-        "temperature": {
-          "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": -1,
-          "pointPercentage": -0.1,
-          "temperature": "NEUTRAL"
-        },
-        "teamNickname": "Nuggets",
-        "team": "NUGGETS",
-        "winOverUnder": 48.5,
-        "points": 4
-      },
-      {
-        "wins": 9,
-        "wager": "OVER",
-        "loses": 20,
-        "temperature": {
-          "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": 1,
-          "pointPercentage": 0.1,
-          "temperature": "NEUTRAL"
-        },
-        "teamNickname": "Clippers",
-        "team": "CLIPPERS",
-        "winOverUnder": 28.5,
-        "points": -1
-      },
-      {
-        "wins": 20,
-        "wager": "UNDER",
-        "loses": 10,
-        "temperature": {
-          "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": -1,
-          "pointPercentage": -0.1,
-          "temperature": "NEUTRAL"
-        },
-        "teamNickname": "Nets",
-        "team": "NETS",
-        "winOverUnder": 24.5,
-        "points": -11
-      }
-    ],
-    "temperature": {
-      "lastNumberOfGames": 40,
-      "pointsInLastNumberOfGames": 1,
-      "pointPercentage": 0.025,
-      "temperature": "NEUTRAL"
-    },
-    "userNickname": "Dan",
-    "points": -2
-  },
-  {
-    "teamScores": [
-      {
-        "wins": 8,
-        "wager": "UNDER",
-        "loses": 20,
-        "temperature": {
-          "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": 6,
-          "pointPercentage": 0.6,
-          "temperature": "HOT"
-        },
-        "teamNickname": "Spurs",
-        "team": "SPURS",
-        "winOverUnder": 60.5,
-        "points": 13
-      },
-      {
-        "wins": 0,
-        "wager": "OVER",
-        "loses": 0,
-        "temperature": {
-          "lastNumberOfGames": 0,
-          "pointsInLastNumberOfGames": 0,
-          "pointPercentage": null,
-          "temperature": "NEUTRAL"
-        },
-        "teamNickname": "Bucks",
-        "team": "BUCKS",
-        "winOverUnder": 25.5,
-        "points": 0
-      },
-      {
-        "wins": 24,
-        "wager": "UNDER",
-        "loses": 5,
-        "temperature": {
-          "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": -2,
-          "pointPercentage": -0.2,
-          "temperature": "COLD"
-        },
-        "teamNickname": "Pistons",
-        "team": "PISTONS",
-        "winOverUnder": 48.5,
-        "points": -7
-      },
-      {
-        "wins": 7,
-        "wager": "OVER",
-        "loses": 21,
-        "temperature": {
-          "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": -4,
-          "pointPercentage": -0.4,
-          "temperature": "COLD"
-        },
-        "teamNickname": "Cavaliers",
-        "team": "CAVALIERS",
-        "winOverUnder": 47.5,
-        "points": -9
-      }
-    ],
-    "temperature": {
-      "lastNumberOfGames": 30,
-      "pointsInLastNumberOfGames": 0,
-      "pointPercentage": 0,
-      "temperature": "NEUTRAL"
-    },
-    "userNickname": "Justin",
-    "points": -3
-  },
-  {
-    "teamScores": [
-      {
         "wins": 15,
-        "wager": "OVER",
         "loses": 14,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -301,12 +157,12 @@
         },
         "teamNickname": "Kings",
         "team": "KINGS",
-        "winOverUnder": 20.5,
-        "points": 8
+        "points": 7.8,
+        "winOverUnder": 20.5
       },
       {
-        "wins": 14,
         "wager": "UNDER",
+        "wins": 14,
         "loses": 16,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -316,12 +172,12 @@
         },
         "teamNickname": "Jazz",
         "team": "JAZZ",
-        "winOverUnder": 36.5,
-        "points": -1
+        "points": -0.6,
+        "winOverUnder": 36.5
       },
       {
-        "wins": 14,
         "wager": "UNDER",
+        "wins": 14,
         "loses": 14,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -331,12 +187,12 @@
         },
         "teamNickname": "Wizards",
         "team": "WIZARDS",
-        "winOverUnder": 34.5,
-        "points": -2
+        "points": -2.2,
+        "winOverUnder": 34.5
       },
       {
-        "wins": 19,
         "wager": "UNDER",
+        "wins": 19,
         "loses": 9,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -346,8 +202,8 @@
         },
         "teamNickname": "Mavericks",
         "team": "MAVERICKS",
-        "winOverUnder": 33.5,
-        "points": -8
+        "points": -7.6,
+        "winOverUnder": 33.5
       }
     ],
     "temperature": {
@@ -357,115 +213,100 @@
       "temperature": "NEUTRAL"
     },
     "userNickname": "Brennan",
-    "points": -3
+    "points": -2.7
   },
   {
     "teamScores": [
       {
-        "wins": 7,
         "wager": "UNDER",
-        "loses": 22,
+        "wins": 11,
+        "loses": 17,
         "temperature": {
           "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": 6,
-          "pointPercentage": 0.6,
+          "pointsInLastNumberOfGames": 2,
+          "pointPercentage": 0.2,
           "temperature": "HOT"
         },
-        "teamNickname": "76ers",
-        "team": "SEVENTY_SIXERS",
-        "winOverUnder": 50.5,
-        "points": 11
+        "teamNickname": "Timberwolves",
+        "team": "TIMBERWOLVES",
+        "points": 5.6,
+        "winOverUnder": 48.5
       },
       {
-        "wins": 10,
-        "wager": "UNDER",
-        "loses": 18,
+        "wager": "OVER",
+        "wins": 21,
+        "loses": 8,
         "temperature": {
           "lastNumberOfGames": 10,
           "pointsInLastNumberOfGames": -1,
           "pointPercentage": -0.1,
           "temperature": "NEUTRAL"
         },
-        "teamNickname": "Grizzlies",
-        "team": "GRIZZLIES",
-        "winOverUnder": 29.5,
-        "points": 0
+        "teamNickname": "Nuggets",
+        "team": "NUGGETS",
+        "points": 3.8,
+        "winOverUnder": 48.5
       },
       {
-        "wins": 11,
         "wager": "OVER",
-        "loses": 19,
+        "wins": 9,
+        "loses": 20,
         "temperature": {
           "lastNumberOfGames": 10,
           "pointsInLastNumberOfGames": 1,
           "pointPercentage": 0.1,
           "temperature": "NEUTRAL"
         },
-        "teamNickname": "Hawks",
-        "team": "HAWKS",
-        "winOverUnder": 43.5,
-        "points": -5
+        "teamNickname": "Clippers",
+        "team": "CLIPPERS",
+        "points": -1.1,
+        "winOverUnder": 28.5
       },
       {
-        "wins": 6,
-        "wager": "OVER",
-        "loses": 24,
+        "wager": "UNDER",
+        "wins": 20,
+        "loses": 10,
         "temperature": {
           "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": 4,
-          "pointPercentage": 0.4,
-          "temperature": "HOT"
+          "pointsInLastNumberOfGames": -1,
+          "pointPercentage": -0.1,
+          "temperature": "NEUTRAL"
         },
-        "teamNickname": "Rockets",
-        "team": "ROCKETS",
-        "winOverUnder": 48.5,
-        "points": -12
+        "teamNickname": "Nets",
+        "team": "NETS",
+        "points": -11,
+        "winOverUnder": 24.5
       }
     ],
     "temperature": {
       "lastNumberOfGames": 40,
-      "pointsInLastNumberOfGames": 10,
-      "pointPercentage": 0.25,
-      "temperature": "HOT"
+      "pointsInLastNumberOfGames": 1,
+      "pointPercentage": 0.025,
+      "temperature": "NEUTRAL"
     },
-    "userNickname": "Jim",
-    "points": -6
+    "userNickname": "Dan",
+    "points": -2.7
   },
   {
     "teamScores": [
       {
-        "wins": 14,
-        "wager": "OVER",
-        "loses": 16,
+        "wager": "UNDER",
+        "wins": 8,
+        "loses": 20,
         "temperature": {
           "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": 5,
-          "pointPercentage": 0.5,
+          "pointsInLastNumberOfGames": 6,
+          "pointPercentage": 0.6,
           "temperature": "HOT"
         },
-        "teamNickname": "Jazz",
-        "team": "JAZZ",
-        "winOverUnder": 36.5,
-        "points": 1
+        "teamNickname": "Spurs",
+        "team": "SPURS",
+        "points": 12.7,
+        "winOverUnder": 60.5
       },
       {
-        "wins": 17,
         "wager": "OVER",
-        "loses": 13,
-        "temperature": {
-          "lastNumberOfGames": 10,
-          "pointsInLastNumberOfGames": -5,
-          "pointPercentage": -0.5,
-          "temperature": "COLD"
-        },
-        "teamNickname": "Lakers",
-        "team": "LAKERS",
-        "winOverUnder": 45.5,
-        "points": 0
-      },
-      {
         "wins": 0,
-        "wager": "UNDER",
         "loses": 0,
         "temperature": {
           "lastNumberOfGames": 0,
@@ -475,12 +316,171 @@
         },
         "teamNickname": "Bucks",
         "team": "BUCKS",
-        "winOverUnder": 25.5,
-        "points": 0
+        "points": 0,
+        "winOverUnder": 25.5
       },
       {
-        "wins": 7,
+        "wager": "UNDER",
+        "wins": 24,
+        "loses": 5,
+        "temperature": {
+          "lastNumberOfGames": 10,
+          "pointsInLastNumberOfGames": -2,
+          "pointPercentage": -0.2,
+          "temperature": "COLD"
+        },
+        "teamNickname": "Pistons",
+        "team": "PISTONS",
+        "points": -6.8,
+        "winOverUnder": 48.5
+      },
+      {
         "wager": "OVER",
+        "wins": 7,
+        "loses": 21,
+        "temperature": {
+          "lastNumberOfGames": 10,
+          "pointsInLastNumberOfGames": -4,
+          "pointPercentage": -0.4,
+          "temperature": "COLD"
+        },
+        "teamNickname": "Cavaliers",
+        "team": "CAVALIERS",
+        "points": -9.2,
+        "winOverUnder": 47.5
+      }
+    ],
+    "temperature": {
+      "lastNumberOfGames": 30,
+      "pointsInLastNumberOfGames": 0,
+      "pointPercentage": 0,
+      "temperature": "NEUTRAL"
+    },
+    "userNickname": "Justin",
+    "points": -3.4
+  },
+  {
+    "teamScores": [
+      {
+        "wager": "UNDER",
+        "wins": 7,
+        "loses": 22,
+        "temperature": {
+          "lastNumberOfGames": 10,
+          "pointsInLastNumberOfGames": 6,
+          "pointPercentage": 0.6,
+          "temperature": "HOT"
+        },
+        "teamNickname": "76ers",
+        "team": "SEVENTY_SIXERS",
+        "points": 10.9,
+        "winOverUnder": 50.5
+      },
+      {
+        "wager": "UNDER",
+        "wins": 10,
+        "loses": 18,
+        "temperature": {
+          "lastNumberOfGames": 10,
+          "pointsInLastNumberOfGames": -1,
+          "pointPercentage": -0.1,
+          "temperature": "NEUTRAL"
+        },
+        "teamNickname": "Grizzlies",
+        "team": "GRIZZLIES",
+        "points": 0.1,
+        "winOverUnder": 29.5
+      },
+      {
+        "wager": "OVER",
+        "wins": 11,
+        "loses": 19,
+        "temperature": {
+          "lastNumberOfGames": 10,
+          "pointsInLastNumberOfGames": 1,
+          "pointPercentage": 0.1,
+          "temperature": "NEUTRAL"
+        },
+        "teamNickname": "Hawks",
+        "team": "HAWKS",
+        "points": -4.9,
+        "winOverUnder": 43.5
+      },
+      {
+        "wager": "OVER",
+        "wins": 6,
+        "loses": 24,
+        "temperature": {
+          "lastNumberOfGames": 10,
+          "pointsInLastNumberOfGames": 4,
+          "pointPercentage": 0.4,
+          "temperature": "HOT"
+        },
+        "teamNickname": "Rockets",
+        "team": "ROCKETS",
+        "points": -11.7,
+        "winOverUnder": 48.5
+      }
+    ],
+    "temperature": {
+      "lastNumberOfGames": 40,
+      "pointsInLastNumberOfGames": 10,
+      "pointPercentage": 0.25,
+      "temperature": "HOT"
+    },
+    "userNickname": "Jim",
+    "points": -5.7
+  },
+  {
+    "teamScores": [
+      {
+        "wager": "OVER",
+        "wins": 14,
+        "loses": 16,
+        "temperature": {
+          "lastNumberOfGames": 10,
+          "pointsInLastNumberOfGames": 5,
+          "pointPercentage": 0.5,
+          "temperature": "HOT"
+        },
+        "teamNickname": "Jazz",
+        "team": "JAZZ",
+        "points": 0.6,
+        "winOverUnder": 36.5
+      },
+      {
+        "wager": "OVER",
+        "wins": 17,
+        "loses": 13,
+        "temperature": {
+          "lastNumberOfGames": 10,
+          "pointsInLastNumberOfGames": -5,
+          "pointPercentage": -0.5,
+          "temperature": "COLD"
+        },
+        "teamNickname": "Lakers",
+        "team": "LAKERS",
+        "points": 0.4,
+        "winOverUnder": 45.5
+      },
+      {
+        "wager": "UNDER",
+        "wins": 0,
+        "loses": 0,
+        "temperature": {
+          "lastNumberOfGames": 0,
+          "pointsInLastNumberOfGames": 0,
+          "pointPercentage": null,
+          "temperature": "NEUTRAL"
+        },
+        "teamNickname": "Bucks",
+        "team": "BUCKS",
+        "points": 0,
+        "winOverUnder": 25.5
+      },
+      {
+        "wager": "OVER",
+        "wins": 7,
         "loses": 22,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -490,8 +490,8 @@
         },
         "teamNickname": "76ers",
         "team": "SEVENTY_SIXERS",
-        "winOverUnder": 50.5,
-        "points": -11
+        "points": -10.9,
+        "winOverUnder": 50.5
       }
     ],
     "temperature": {
@@ -501,13 +501,13 @@
       "temperature": "COLD"
     },
     "userNickname": "Amanpal",
-    "points": -10
+    "points": -9.9
   },
   {
     "teamScores": [
       {
-        "wins": 9,
         "wager": "UNDER",
+        "wins": 9,
         "loses": 21,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -517,12 +517,12 @@
         },
         "teamNickname": "Suns",
         "team": "SUNS",
-        "winOverUnder": 39.5,
-        "points": 5
+        "points": 5.5,
+        "winOverUnder": 39.5
       },
       {
-        "wins": 3,
         "wager": "UNDER",
+        "wins": 3,
         "loses": 4,
         "temperature": {
           "lastNumberOfGames": 7,
@@ -532,12 +532,12 @@
         },
         "teamNickname": "Bulls",
         "team": "BULLS",
-        "winOverUnder": 29.5,
-        "points": 0
+        "points": -0.5,
+        "winOverUnder": 29.5
       },
       {
-        "wins": 5,
         "wager": "OVER",
+        "wins": 5,
         "loses": 23,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -547,12 +547,12 @@
         },
         "teamNickname": "Raptors",
         "team": "RAPTORS",
-        "winOverUnder": 46.5,
-        "points": -11
+        "points": -10.9,
+        "winOverUnder": 46.5
       },
       {
-        "wins": 8,
         "wager": "OVER",
+        "wins": 8,
         "loses": 20,
         "temperature": {
           "lastNumberOfGames": 10,
@@ -562,8 +562,8 @@
         },
         "teamNickname": "Spurs",
         "team": "SPURS",
-        "winOverUnder": 60.5,
-        "points": -13
+        "points": -12.7,
+        "winOverUnder": 60.5
       }
     ],
     "temperature": {
@@ -573,6 +573,6 @@
       "temperature": "NEUTRAL"
     },
     "userNickname": "Mark",
-    "points": -19
+    "points": -18.6
   }
 ]

@@ -2,7 +2,7 @@ import {Component, Input, QueryList, ViewChildren, ChangeDetectionStrategy} from
 import {HotColdIconComponent} from "../hot-cold-icon/hot-cold-icon.component";
 import { NgClass, TitleCasePipe } from "@angular/common";
 import {SvgComponent} from "../svg/svg.component";
-import {WholeNumberPipe} from "../whole-number.pipe";
+import {PointsPipe} from "../points.pipe";
 import {UserStanding} from "../service/user-standing.interface";
 import {ExpandCollapseRowDirective} from "../expand-collapse-row.directive";
 
@@ -12,7 +12,7 @@ import {ExpandCollapseRowDirective} from "../expand-collapse-row.directive";
     HotColdIconComponent,
     SvgComponent,
     TitleCasePipe,
-    WholeNumberPipe,
+    PointsPipe,
     ExpandCollapseRowDirective,
     NgClass
 ],
@@ -24,6 +24,11 @@ export class StandingsComponent {
 
     @Input()
     standings!: UserStanding[];
+
+    /** Once every one of a member's teams has played all 82 games their total is a whole number. */
+    seasonOver(standing: UserStanding): boolean {
+        return standing.teamScores.every(teamScore => teamScore.wins + teamScore.loses >= 82);
+    }
 
     @ViewChildren(ExpandCollapseRowDirective)
     expandCollapseRows!: QueryList<ExpandCollapseRowDirective>;

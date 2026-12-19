@@ -16,5 +16,6 @@ public class UserTeamScoreDto {
 	private Integer loses;
 	private WagerType wager;
 	private TeamTemperatureDto temperature;
-	private Integer points;
+	/** One decimal place. */
+	private BigDecimal points;
 }

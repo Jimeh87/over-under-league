@@ -13,8 +13,8 @@
         <tr class="cursor-pointer" [appExpandCollapseRow]="standingTeams" [appExpandCollapseRowContext]="{ standing: standing }">
           <td class="px-6 py-4 text-gray-500">{{index + 1}}.</td>
           <td class="px-6 py-4 font-medium w-full">{{standing.userNickname}} <app-hot-cold-icon class="ml-2" [temp]="standing.temperature"></app-hot-cold-icon></td>
-          <td class="px-6 py-4 text-right w-12 min-w-12" [ngClass]="{'positive-number': standing.points > 0, 'negative-number': standing.points < 0, 'neutral-number': standing.points == 0}">
-            {{standing.points | wholeNumber}}
+          <td class="px-6 py-4 text-right w-12 min-w-12 tabular-nums whitespace-nowrap" [ngClass]="{'positive-number': standing.points > 0, 'negative-number': standing.points < 0, 'neutral-number': standing.points == 0}">
+            {{standing.points | points: seasonOver(standing)}}
           </td>
           <td class="px-6 py-4 w-16 min-w-16 max-w-16 text-gray-400"><app-svg [name]="expandCollapseRows?.get(index)?.isExpanded() ? 'chevron-down' : 'chevron-right'"/></td>
         </tr>
@@ -46,10 +46,10 @@
                       <div class="text-xs text-gray-500 font-medium">{{(teamScore.wager | titlecase) + ' ' + teamScore.winOverUnder}}</div>
                     </div>
                   </td>
-                  <td class="text-right pl-4 pr-2 py-4">{{teamScore.wins}}</td>
-                  <td class="text-right pl-2 pr-4 py-4">{{teamScore.loses}}</td>
-                  <td class="text-right px-6 py-4" [ngClass]="{'positive-number': teamScore.points > 0, 'negative-number': teamScore.points < 0, 'neutral-number': teamScore.points == 0}">
-                    {{teamScore.points | wholeNumber}}
+                  <td class="text-right pl-4 pr-2 py-4 tabular-nums">{{teamScore.wins}}</td>
+                  <td class="text-right pl-2 pr-4 py-4 tabular-nums">{{teamScore.loses}}</td>
+                  <td class="text-right px-6 py-4 tabular-nums whitespace-nowrap" [ngClass]="{'positive-number': teamScore.points > 0, 'negative-number': teamScore.points < 0, 'neutral-number': teamScore.points == 0}">
+                    {{teamScore.points | points}}
                   </td>
                   <td class="px-6 py-4 w-16 min-w-16 max-w-16"></td>
                 </tr>

@@ -12,4 +12,8 @@ public enum WagerType {
 	public int toPoints(int pace) {
 		return pace * paceToScoreConversion;
 	}
+
+	public double toPoints(double pace) {
+		return pace * paceToScoreConversion;
+	}
 }

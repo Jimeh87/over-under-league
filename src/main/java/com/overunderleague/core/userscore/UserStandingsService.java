@@ -3,18 +3,25 @@ package com.overunderleague.core.userscore;
 import com.overunderleague.controller.api.*;
 import com.overunderleague.core.overunder.Team;
 import com.overunderleague.core.overunderpace.OverUnderTeamPaceService;
+import com.overunderleague.core.overunderpace.PaceCalculator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-import static java.util.Collections.reverseOrder;
-import static java.util.Comparator.comparing;
 import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toMap;
 
+/**
+ * The league table. Points are wins ahead of (Over) or behind (Under) each line's pace, kept unrounded until
+ * shown: each pick and each total is rounded to one decimal on its own, and the table is ordered by the
+ * unrounded totals, so rounding never reorders it.
+ */
 @Service
 @RequiredArgsConstructor
 public class UserStandingsService {
@@ -29,7 +36,8 @@ public class UserStandingsService {
 		return userPicksService.list()
 				.stream()
 				.map(userPick -> toUserScore(userPick, toUserTeamScores(userPick, teamPaceByTeam)))
-				.sorted(reverseOrder(comparing(UserStandingDto::getPoints)))
+				.sorted(Comparator.comparingDouble(Scored<UserStandingDto>::exactPoints).reversed())
+				.map(Scored::dto)
 				.collect(toList());
 	}
 
@@ -39,16 +47,17 @@ public class UserStandingsService {
 				.collect(toMap(OverUnderTeamPaceDto::getTeam, Function.identity()));
 	}
 
-	private List<UserTeamScoreDto> toUserTeamScores(UserPicksDto userPick, Map<Team, OverUnderTeamPaceDto> teamPaceByTeam) {
+	private List<Scored<UserTeamScoreDto>> toUserTeamScores(UserPicksDto userPick, Map<Team, OverUnderTeamPaceDto> teamPaceByTeam) {
 		return userPick.getUserPicks()
 				.stream()
 				.map(pick -> toUserTeamScore(pick, teamPaceByTeam.get(pick.getTeam())))
-				.sorted(reverseOrder(comparing(UserTeamScoreDto::getPoints)))
+				.sorted(Comparator.comparingDouble(Scored<UserTeamScoreDto>::exactPoints).reversed())
 				.collect(toList());
 	}
 
-	private UserTeamScoreDto toUserTeamScore(UserPickDto pick, OverUnderTeamPaceDto teamPace) {
-		return new UserTeamScoreDto()
+	private Scored<UserTeamScoreDto> toUserTeamScore(UserPickDto pick, OverUnderTeamPaceDto teamPace) {
+		double points = pick.getWagerType().toPoints(exactPace(teamPace));
+		return new Scored<>(new UserTeamScoreDto()
 				.setTeam(pick.getTeam())
 				.setTeamNickname(teamPace.getTeamNickname())
 				.setWager(pick.getWagerType())
@@ -56,16 +65,17 @@ public class UserStandingsService {
 				.setWins(teamPace.getWins())
 				.setLoses(teamPace.getLoses())
 				.setTemperature(teamTemperatureService.get(pick, teamPace))
-				.setWager(pick.getWagerType())
-				.setPoints(pick.getWagerType().toPoints(teamPace.getPace()));
+				.setPoints(oneDecimal(points)), points);
 	}
 
-	private UserStandingDto toUserScore(UserPicksDto userPick, List<UserTeamScoreDto> userTeamScores) {
-		return new UserStandingDto()
+	private Scored<UserStandingDto> toUserScore(UserPicksDto userPick, List<Scored<UserTeamScoreDto>> userTeamScores) {
+		double points = userTeamScores.stream().mapToDouble(Scored::exactPoints).sum();
+		List<UserTeamScoreDto> teamScores = userTeamScores.stream().map(Scored::dto).collect(toList());
+		return new Scored<>(new UserStandingDto()
 				.setUserNickname(userPick.getUserNickname())
-				.setPoints(calculateScore(userTeamScores))
-				.setTemperature(calculateUserTemperature(userTeamScores))
-				.setTeamScores(userTeamScores);
+				.setPoints(oneDecimal(points))
+				.setTemperature(calculateUserTemperature(teamScores))
+				.setTeamScores(teamScores), points);
 	}
 
 	private TeamTemperatureDto calculateUserTemperature(List<UserTeamScoreDto> userTeamScores) {
@@ -74,11 +84,20 @@ public class UserStandingsService {
 				.collect(toList()));
 	}
 
-	private Integer calculateScore(List<UserTeamScoreDto> userTeamScores) {
-		return userTeamScores
-				.stream()
-				.mapToInt(UserTeamScoreDto::getPoints)
-				.sum();
+	private static double exactPace(OverUnderTeamPaceDto teamPace) {
+		return PaceCalculator.builder()
+				.wins(teamPace.getWins())
+				.loses(teamPace.getLoses())
+				.overUnder(teamPace.getWinOverUnder().doubleValue())
+				.build()
+				.calculateExact();
 	}
 
+	private static BigDecimal oneDecimal(double points) {
+		return BigDecimal.valueOf(points).setScale(1, RoundingMode.HALF_UP);
+	}
+
+	/** A row as shown, with the unrounded points it is ordered by. */
+	private record Scored<T>(T dto, double exactPoints) {
+	}
 }
