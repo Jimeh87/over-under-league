@@ -23,14 +23,9 @@ export class UpcomingGamesComponent {
         return new Date(year, month - 1, day);
     });
 
-    /** How many name columns a game needs on wider screens: the most names on either side (at least one). */
-    nameColumns(game: UpcomingGame): number {
+    /** Rows each team's column needs below its header: the most people on either side, at least one. */
+    rowCount(game: UpcomingGame): number {
         return Math.max(1, game.away.backers.length, game.home.backers.length);
-    }
-
-    /** Four or more names on one side would run past the page as columns, so that game stacks at every width. */
-    isStacked(game: UpcomingGame): boolean {
-        return this.nameColumns(game) > 3;
     }
 
     /** One decimal with an explicit sign: "+0.4", "−0.1"; a value that rounds to zero is "0.0". */

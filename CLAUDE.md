@@ -38,7 +38,7 @@ npm run watch   # Watch mode build
 
 ## Architecture
 
-**Data flow:** Angular → `GET /api/user-scores` → `UserScoreController` → `UserStandingsService` combines NBA standings + CSV over/under limits + pace calculation → JSON response rendered in standings table. Below it, the Upcoming Games section calls `GET /api/upcoming-games?date=<viewer's local date>` → `UpcomingGamesController` → `UpcomingGamesService` joins the Bell Media schedule (`NbaScheduleProvider`) with picks and lines and computes what each result is worth per member (`ResultValueCalculator`).
+**Data flow:** Angular → `GET /api/user-scores` → `UserScoreController` → `UserStandingsService` combines NBA standings + CSV over/under limits + pace calculation → JSON response rendered in standings table. Below it, the Upcoming Games section calls `GET /api/upcoming-games?date=<viewer's local date>` → `UpcomingGamesController` → `UpcomingGamesService` joins the Bell Media schedule (`NbaScheduleProvider`) with picks, lines and standings (each team's record and pace) and computes what each result is worth per member (`ResultValueCalculator`).
 
 ### Backend packages (`src/main/java/com/overunderleague/`)
 - `core/overunder` — loads per-team over/under values from `over-under-2026.csv` (one CSV per season; the constant in `OverUnderService` picks it)

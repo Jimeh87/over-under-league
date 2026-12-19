@@ -2,6 +2,7 @@ package com.overunderleague.core.upcominggames;
 
 import com.overunderleague.controller.api.BackerDto;
 import com.overunderleague.controller.api.GamePickDto;
+import com.overunderleague.controller.api.GameSideDto;
 import com.overunderleague.controller.api.UpcomingGameDto;
 import com.overunderleague.controller.api.UpcomingGamesDto;
 import com.overunderleague.controller.api.UserPickDto;
@@ -12,6 +13,8 @@ import com.overunderleague.core.overunder.Team;
 import com.overunderleague.core.schedule.GameState;
 import com.overunderleague.core.schedule.NbaGame;
 import com.overunderleague.core.schedule.NbaScheduleProvider;
+import com.overunderleague.core.standing.NbaStandingsService;
+import com.overunderleague.core.standing.NbaTeamStanding;
 import com.overunderleague.core.userscore.UserPicksService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,7 +49,8 @@ class UpcomingGamesServiceTest {
 	private final NbaScheduleProvider scheduleProvider = mock(NbaScheduleProvider.class);
 	private final UserPicksService userPicksService = mock(UserPicksService.class);
 	private final OverUnderService overUnderService = mock(OverUnderService.class);
-	private final UpcomingGamesService service = new UpcomingGamesService(scheduleProvider, userPicksService, overUnderService);
+	private final NbaStandingsService standingsService = mock(NbaStandingsService.class);
+	private final UpcomingGamesService service = new UpcomingGamesService(scheduleProvider, userPicksService, overUnderService, standingsService);
 
 	@BeforeEach
 	void setUp() {
@@ -54,6 +58,46 @@ class UpcomingGamesServiceTest {
 			Team team = invocation.getArgument(0);
 			return OverUnderTeamDto.of(team, new BigDecimal(LINES.get(team)));
 		});
+		when(standingsService.getStandings()).thenReturn(List.of());
+	}
+
+	@Test
+	void sideCarriesRecordLineAndPace() {
+		games(scheduled(Team.MAGIC, Team.HAWKS, "2026-12-20T00:00:00Z"));
+		picks(UserPicksDto.of("Jim", UserPickDto.of(Team.HAWKS, OVER)));
+		standings(new Standing(Team.HAWKS, 16, 10), new Standing(Team.MAGIC, 14, 12));
+
+		UpcomingGameDto game = onlyGame();
+
+		// Pace is the record carried over 82 games: 16 × 82 / 26 = 50.46 → 50; 14 × 82 / 26 = 44.15 → 44
+		assertThat(game.home()).extracting(GameSideDto::wins, GameSideDto::losses, GameSideDto::winOverUnder, GameSideDto::projectedWins)
+				.containsExactly(16, 10, new BigDecimal("43.5"), 50);
+		assertThat(game.away()).extracting(GameSideDto::wins, GameSideDto::losses, GameSideDto::winOverUnder, GameSideDto::projectedWins)
+				.containsExactly(14, 12, new BigDecimal("47.5"), 44);
+	}
+
+	@Test
+	void noGamesPlayedMeansNoPace() {
+		games(scheduled(Team.MAGIC, Team.HAWKS, "2026-12-20T00:00:00Z"));
+		picks(UserPicksDto.of("Jim", UserPickDto.of(Team.HAWKS, OVER)));
+		standings(new Standing(Team.HAWKS, 0, 0), new Standing(Team.MAGIC, 0, 0));
+
+		UpcomingGameDto game = onlyGame();
+
+		assertThat(game.home()).extracting(GameSideDto::wins, GameSideDto::losses, GameSideDto::projectedWins)
+				.containsExactly(0, 0, null);
+	}
+
+	@Test
+	void teamMissingFromStandingsStillShowsItsLine() {
+		games(scheduled(Team.MAGIC, Team.HAWKS, "2026-12-20T00:00:00Z"));
+		picks(UserPicksDto.of("Jim", UserPickDto.of(Team.HAWKS, OVER)));
+		standings(new Standing(Team.MAGIC, 14, 12));
+
+		UpcomingGameDto game = onlyGame();
+
+		assertThat(game.home()).extracting(GameSideDto::wins, GameSideDto::losses, GameSideDto::winOverUnder, GameSideDto::projectedWins)
+				.containsExactly(null, null, new BigDecimal("43.5"), null);
 	}
 
 	@Test
@@ -175,6 +219,32 @@ class UpcomingGamesServiceTest {
 
 	private void picks(UserPicksDto... picks) {
 		when(userPicksService.list()).thenReturn(List.of(picks));
+	}
+
+	private void standings(NbaTeamStanding... standings) {
+		when(standingsService.getStandings()).thenReturn(List.of(standings));
+	}
+
+	private record Standing(Team team, int wins, int losses) implements NbaTeamStanding {
+		@Override
+		public Team getTeam() {
+			return team;
+		}
+
+		@Override
+		public int getWins() {
+			return wins;
+		}
+
+		@Override
+		public int getLosses() {
+			return losses;
+		}
+
+		@Override
+		public int getLastTenGameWins() {
+			return 0;
+		}
 	}
 
 	private static NbaGame scheduled(Team away, Team home, String startTime) {

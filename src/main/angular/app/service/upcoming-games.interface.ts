@@ -15,6 +15,13 @@ export interface UpcomingGame {
 export interface GameSide {
     teamNickname: string;
     won: boolean;
+    /** Season record; null if the standings have no row for the team. */
+    wins: number | null;
+    losses: number | null;
+    /** The team's over/under line. */
+    winOverUnder: number;
+    /** The record carried over 82 games; null before the team's first game. */
+    projectedWins: number | null;
     backers: Backer[];
 }
 

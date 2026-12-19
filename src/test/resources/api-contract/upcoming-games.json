@@ -4,6 +4,7 @@
     {
       "broadcast": null,
       "away": {
+        "wins": 22,
         "backers": [
           {
             "userNickname": "Justin",
@@ -28,13 +29,17 @@
             "value": 0.46
           }
         ],
+        "projectedWins": 64,
         "won": false,
-        "teamNickname": "Pacers"
+        "teamNickname": "Pacers",
+        "losses": 6,
+        "winOverUnder": 44.5
       },
       "statusText": "Q3",
       "startTime": "2026-12-20T00:30:00Z",
       "state": "LIVE",
       "home": {
+        "wins": 8,
         "backers": [
           {
             "userNickname": "Landon",
@@ -59,21 +64,29 @@
             "value": 0.26
           }
         ],
+        "projectedWins": 23,
         "won": false,
-        "teamNickname": "Spurs"
+        "teamNickname": "Spurs",
+        "losses": 20,
+        "winOverUnder": 60.5
       }
     },
     {
       "broadcast": null,
       "away": {
+        "wins": 12,
         "backers": [],
+        "projectedWins": 33,
         "won": false,
-        "teamNickname": "Trail Blazers"
+        "teamNickname": "Trail Blazers",
+        "losses": 18,
+        "winOverUnder": 40.5
       },
       "statusText": null,
       "startTime": "2026-12-19T23:00:00Z",
       "state": "SCHEDULED",
       "home": {
+        "wins": 13,
         "backers": [
           {
             "userNickname": "Stu",
@@ -87,13 +100,17 @@
             "value": 0.49
           }
         ],
+        "projectedWins": 38,
         "won": false,
-        "teamNickname": "Hornets"
+        "teamNickname": "Hornets",
+        "losses": 15,
+        "winOverUnder": 38.5
       }
     },
     {
       "broadcast": "TSN+",
       "away": {
+        "wins": 3,
         "backers": [
           {
             "userNickname": "Brennan",
@@ -107,13 +124,17 @@
             "value": 0.41
           }
         ],
+        "projectedWins": 35,
         "won": false,
-        "teamNickname": "Bulls"
+        "teamNickname": "Bulls",
+        "losses": 4,
+        "winOverUnder": 29.5
       },
       "statusText": null,
       "startTime": "2026-12-20T01:00:00Z",
       "state": "SCHEDULED",
       "home": {
+        "wins": 19,
         "backers": [
           {
             "userNickname": "Mark",
@@ -127,13 +148,17 @@
             "value": 0.36
           }
         ],
+        "projectedWins": 56,
         "won": false,
-        "teamNickname": "Mavericks"
+        "teamNickname": "Mavericks",
+        "losses": 9,
+        "winOverUnder": 33.5
       }
     },
     {
       "broadcast": null,
       "away": {
+        "wins": 10,
         "backers": [
           {
             "userNickname": "Stu",
@@ -147,13 +172,17 @@
             "value": 0.64
           }
         ],
+        "projectedWins": 29,
         "won": false,
-        "teamNickname": "Grizzlies"
+        "teamNickname": "Grizzlies",
+        "losses": 18,
+        "winOverUnder": 29.5
       },
       "statusText": "Final",
       "startTime": "2026-12-19T23:00:00Z",
       "state": "FINAL",
       "home": {
+        "wins": 6,
         "backers": [
           {
             "userNickname": "Jim",
@@ -172,8 +201,11 @@
             "value": 0.77
           }
         ],
+        "projectedWins": 16,
         "won": true,
-        "teamNickname": "Rockets"
+        "teamNickname": "Rockets",
+        "losses": 24,
+        "winOverUnder": 48.5
       }
     }
   ]

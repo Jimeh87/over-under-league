@@ -10,9 +10,12 @@ import com.overunderleague.controller.api.UserPicksDto;
 import com.overunderleague.controller.api.WagerType;
 import com.overunderleague.core.overunder.OverUnderService;
 import com.overunderleague.core.overunder.Team;
+import com.overunderleague.core.overunderpace.PaceCalculator;
 import com.overunderleague.core.overunderpace.ResultValueCalculator;
 import com.overunderleague.core.schedule.NbaGame;
 import com.overunderleague.core.schedule.NbaScheduleProvider;
+import com.overunderleague.core.standing.NbaStandingsService;
+import com.overunderleague.core.standing.NbaTeamStanding;
 import com.overunderleague.core.userscore.UserPicksService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,7 +25,11 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
+
+import static java.util.stream.Collectors.toMap;
 
 /**
  * Joins the day's schedule with the league's picks: for each game, who is cheering for which side and
@@ -47,30 +54,49 @@ public class UpcomingGamesService {
 	private final NbaScheduleProvider nbaScheduleProvider;
 	private final UserPicksService userPicksService;
 	private final OverUnderService overUnderService;
+	private final NbaStandingsService nbaStandingsService;
 
 	public UpcomingGamesDto list(LocalDate date) {
 		List<UserPicksDto> members = userPicksService.list();
-		List<UpcomingGameDto> games = nbaScheduleProvider.getGames(date).stream()
-				.map(game -> toGame(game, members))
+		List<NbaGame> scheduled = nbaScheduleProvider.getGames(date);
+		Map<Team, NbaTeamStanding> standings = nbaStandingsService.getStandings().stream()
+				.collect(toMap(NbaTeamStanding::getTeam, Function.identity(), (first, second) -> first));
+		List<UpcomingGameDto> games = scheduled.stream()
+				.map(game -> toGame(game, members, standings))
 				.filter(game -> !game.away().backers().isEmpty() || !game.home().backers().isEmpty())
 				.sorted(LIVE_THEN_SCHEDULED_THEN_FINAL)
 				.toList();
 		return new UpcomingGamesDto(date, games);
 	}
 
-	private UpcomingGameDto toGame(NbaGame game, List<UserPicksDto> members) {
+	private UpcomingGameDto toGame(NbaGame game, List<UserPicksDto> members, Map<Team, NbaTeamStanding> standings) {
 		return new UpcomingGameDto(game.startTime(), game.state(), game.statusText(), game.broadcast(),
-				side(game, game.away(), game.awayWon(), members),
-				side(game, game.home(), game.homeWon(), members));
+				side(game, game.away(), game.awayWon(), members, standings.get(game.away())),
+				side(game, game.home(), game.homeWon(), members, standings.get(game.home())));
 	}
 
-	private GameSideDto side(NbaGame game, Team side, boolean won, List<UserPicksDto> members) {
+	private GameSideDto side(NbaGame game, Team side, boolean won, List<UserPicksDto> members, NbaTeamStanding standing) {
 		List<BackerDto> backers = members.stream()
 				.map(member -> backer(game, side, member))
 				.flatMap(Optional::stream)
 				.sorted(BY_VALUE_THEN_NAME)
 				.toList();
-		return new GameSideDto(side.getNickname(), won, backers);
+		if (standing == null) {
+			return new GameSideDto(side.getNickname(), won, null, null, line(side), null, backers);
+		}
+		return new GameSideDto(side.getNickname(), won, standing.getWins(), standing.getLosses(), line(side),
+				projectedWins(standing), backers);
+	}
+
+	/** The team's record carried over a full season, or null before it has played. */
+	private static Integer projectedWins(NbaTeamStanding standing) {
+		int played = standing.getWins() + standing.getLosses();
+		if (played == 0) {
+			return null;
+		}
+		return BigDecimal.valueOf((long) standing.getWins() * PaceCalculator.TOTAL_GAMES)
+				.divide(BigDecimal.valueOf(played), 0, RoundingMode.HALF_UP)
+				.intValueExact();
 	}
 
 	private Optional<BackerDto> backer(NbaGame game, Team side, UserPicksDto member) {

@@ -91,6 +91,15 @@ Justin's Under; the 76ers and Pacers are also picked twice).
 - "This is me": tap your name in Upcoming Games to highlight your entries (stored on that device; tap again
   to clear).
 
+## Layout revision: matchup cards (Jim chose option B of five, 2026-12-19)
+
+The first build felt messy: names started at a different spot in each game, pick lines were nearly as loud as names, and a team name stood alone. Of five mockups (tidy rows, matchup cards, chips, scoreboard, member table) Jim picked matchup cards, with one condition: names must line up even when someone has two picks.
+
+- Each game is a bordered card: a grey bar with time or status (and TV for games not yet final), then the away and home teams side by side, at every width.
+- Under each team name: record (bold), line and pace, e.g. "16–11 · line 40.5 · pace 49". Pace is the record carried over 82 games, rounded half up; it is left out before a team's first game, and the record is left out if the standings have no row for the team. The API sends these per side (`wins`, `losses`, `winOverUnder`, `projectedWins`).
+- The team's people are listed beneath it. Both teams share rows (CSS subgrid), so a person with two picks makes the row taller on both sides and the next names stay level. Each side stays its own list in reading order for screen readers.
+- Values sit at the right of each name on wider screens and right after the name on phones. A side nobody is cheering for says "Nobody".
+
 ## Left to the builder (my calls, flag if wrong)
 - Cache the schedule for 5 minutes per date.
 - Live/final detection from the feed's `statusId` (1 pre-game, 4 final; postponed/cancelled/suspended by

@@ -5,7 +5,7 @@ import lombok.Builder;
 @Builder
 public class PaceCalculator {
 
-	static final int TOTAL_GAMES = 82;
+	public static final int TOTAL_GAMES = 82;
 
 	private final double wins;
 	private final double loses;
