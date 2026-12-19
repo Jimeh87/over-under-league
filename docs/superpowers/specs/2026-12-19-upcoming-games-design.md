@@ -1,14 +1,15 @@
 # Upcoming Games — design
 
 ## Intent
-Give the league a reason to check the site before games, not just after: for the next day of
-NBA games, show who in the league is cheering for which side and what each result is worth to
+Give the league a reason to check the site before games, not just after: for today's NBA
+games, show who in the league is cheering for which side and what each result is worth to
 them. Picks score as wins above (Over) or below (Under) the pace their line implies, so every
 game nudges someone's total, and some games are head-to-head (the Spurs are Mark's Over and
 Justin's Under; the 76ers and Pacers are also picked twice).
 
 ## Goals
-- A section titled **Upcoming Games** below the standings, showing one day of games.
+- A section titled **Upcoming Games** below the standings, showing today's games (finished ones
+  included); at midnight it moves on to the new day's games.
 - For each game with at least one pick involved: teams, start time, TV channel, and two sides —
   who wants the away team to win and who wants the home team to win — each player listed with
   their pick and what that result is worth to them.
@@ -35,8 +36,8 @@ Justin's Under; the 76ers and Pacers are also picked twice).
 - **Source:** `https://next-gen.sports.bellmedia.ca/v2/schedule/sports/basketball/leagues/nba?brand=tsn&lang=en&grouping=<date>&nbDaysOrWeeksToShow=<n>`
   (no auth). Response is keyed by date; each event has `dateGMT`, `status`/`statusId`,
   `broadcast`, `top` (away) and `bottom` (home) with `seoIdentifier` matching `Team.tsnSlug`.
-- **Which day:** today until every game today is final, then the next date with games. Only
-  regular-season games count.
+- **Which day:** today's date, as the viewer's own calendar shows it (the page sends its local date
+  to the API). Only regular-season games count.
 - **Sides:** an Over pick cheers for its team; an Under pick cheers for its team's opponent.
 - **Value of a result,** for a pick on a team with line `L` (82-game season): if the team wins,
   Over gains `1 − L/82`; if it loses, Under gains `L/82`. Shown to one decimal, on the side the
@@ -46,8 +47,8 @@ Justin's Under; the 76ers and Pacers are also picked twice).
 
 ## Left to the builder (my calls, flag if wrong)
 - Show only the gain for the side a player cheers for, not the matching cost of the other result.
-- If no game that day involves a pick, show a one-line "No games with league picks on <date>".
+- If no game today involves a pick (or there are no games), show a one-line "No games with league
+  picks today".
 - If the schedule can't be fetched, the section shows nothing; the standings load as usual.
 - Show the feed's status text (e.g. "Final", "Q3") in place of the start time once a game starts.
-- Cache the schedule for 5 minutes; pick "today" by league (Eastern) time; how far ahead to
-  look for the next date with games.
+- Cache the schedule for 5 minutes per date.
