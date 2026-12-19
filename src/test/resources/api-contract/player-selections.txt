@@ -1,0 +1,40 @@
+Amanpal:
+	76ers(50.5) - OVER
+	Bucks(25.5) - UNDER
+	Jazz(36.5) - OVER
+	Lakers(45.5) - OVER
+Brennan:
+	Jazz(36.5) - UNDER
+	Kings(20.5) - OVER
+	Mavericks(33.5) - UNDER
+	Wizards(34.5) - UNDER
+Dan:
+	Clippers(28.5) - OVER
+	Nets(24.5) - UNDER
+	Nuggets(48.5) - OVER
+	Timberwolves(48.5) - UNDER
+Jim:
+	76ers(50.5) - UNDER
+	Grizzlies(29.5) - UNDER
+	Hawks(43.5) - OVER
+	Rockets(48.5) - OVER
+Justin:
+	Bucks(25.5) - OVER
+	Cavaliers(47.5) - OVER
+	Pistons(48.5) - UNDER
+	Spurs(60.5) - UNDER
+Landon:
+	Heat(45.5) - UNDER
+	Pacers(44.5) - UNDER
+	Pelicans(28.5) - OVER
+	Thunder(62.5) - UNDER
+Mark:
+	Bulls(29.5) - UNDER
+	Raptors(46.5) - OVER
+	Spurs(60.5) - OVER
+	Suns(39.5) - UNDER
+Stu:
+	Celtics(51.5) - OVER
+	Grizzlies(29.5) - OVER
+	Pacers(44.5) - OVER
+	Trail Blazers(40.5) - UNDER
