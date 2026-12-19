@@ -2,21 +2,21 @@
   <table class="w-full divide-y divide-gray-200">
     <thead>
       <tr class="text-xs font-medium text-gray-500 uppercase">
-        <th class="text-left px-6 py-4">#</th>
-        <th class="text-left px-6 py-4">Team</th>
-        <th class="text-right px-6 py-4 w-12 min-w-12">Points</th>
-        <th class="px-6 py-4 w-16 min-w-16 max-w-16 text-gray-400 cursor-pointer" (click)="expandCollapseAll()"><app-svg [name]="allExpanded() ? 'chevron-down' : 'chevron-right'"/></th>
+        <th class="text-left px-6 max-[359px]:px-3 py-4">#</th>
+        <th class="text-left px-6 max-[359px]:px-3 py-4">Team</th>
+        <th class="text-right px-6 max-[359px]:px-3 py-4 w-12 min-w-12">Points</th>
+        <th class="px-6 max-[359px]:px-3 py-4 w-16 min-w-16 max-w-16 text-gray-400 cursor-pointer" (click)="expandCollapseAll()"><app-svg [name]="allExpanded() ? 'chevron-down' : 'chevron-right'"/></th>
       </tr>
     </thead>
     <tbody class="divide-y divide-gray-200">
       @for (standing of standings; track standing.userNickname; let index = $index) {
         <tr class="cursor-pointer" [appExpandCollapseRow]="standingTeams" [appExpandCollapseRowContext]="{ standing: standing }">
-          <td class="px-6 py-4 text-gray-500">{{index + 1}}.</td>
-          <td class="px-6 py-4 font-medium w-full">{{standing.userNickname}} <app-hot-cold-icon class="ml-2" [temp]="standing.temperature"></app-hot-cold-icon></td>
-          <td class="px-6 py-4 text-right w-12 min-w-12 tabular-nums whitespace-nowrap" [ngClass]="{'positive-number': standing.points > 0, 'negative-number': standing.points < 0, 'neutral-number': standing.points == 0}">
+          <td class="px-6 max-[359px]:px-3 py-4 text-gray-500">{{index + 1}}.</td>
+          <td class="px-6 max-[359px]:px-3 py-4 font-medium w-full">{{standing.userNickname}} <app-hot-cold-icon class="ml-2" [temp]="standing.temperature"></app-hot-cold-icon></td>
+          <td class="px-6 max-[359px]:px-3 py-4 text-right w-12 min-w-12 tabular-nums whitespace-nowrap" [ngClass]="{'positive-number': standing.points > 0, 'negative-number': standing.points < 0, 'neutral-number': standing.points == 0}">
             {{standing.points | points}}
           </td>
-          <td class="px-6 py-4 w-16 min-w-16 max-w-16 text-gray-400"><app-svg [name]="expandCollapseRows?.get(index)?.isExpanded() ? 'chevron-down' : 'chevron-right'"/></td>
+          <td class="px-6 max-[359px]:px-3 py-4 w-16 min-w-16 max-w-16 text-gray-400"><app-svg [name]="expandCollapseRows?.get(index)?.isExpanded() ? 'chevron-down' : 'chevron-right'"/></td>
         </tr>
       }
     </tbody>
