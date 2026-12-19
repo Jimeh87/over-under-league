@@ -1,15 +1,12 @@
-<article class="mt-10 border-t border-gray-200">
-  <div class="flex items-baseline justify-between gap-4 px-6 py-4 border-b border-gray-200 text-xs font-medium text-gray-500 uppercase">
-    <h2>Upcoming Games · {{ day() | date: 'EEE, MMM d' }}</h2>
-    <span class="whitespace-nowrap">Pts if they win</span>
-  </div>
+<article class="mt-10">
+  <h2 class="px-6 max-[359px]:px-3 pb-3 text-xs font-medium text-gray-500 uppercase">Upcoming Games · {{ day() | date: 'EEE, MMM d' }}</h2>
   @let current = state();
   @if (current.status === 'loading') {
     <p class="px-6 py-4 text-sm text-gray-500">Loading today's games…</p>
   } @else if (current.status === 'error') {
     <p class="px-6 py-4 text-sm text-gray-500">Couldn't load today's games.</p>
   } @else {
-    <div class="flex flex-col gap-3 px-2.5 sm:px-4 py-3">
+    <div class="flex flex-col gap-3 px-2.5 pb-3">
       @for (game of current.upcomingGames.games; track game.startTime + game.home.teamNickname) {
         @let rows = rowCount(game);
         @let final = game.state === 'FINAL';
@@ -48,15 +45,6 @@
                     }
                     @if (final) {
                       <span class="sr-only">{{ side.won ? 'won' : 'lost' }}</span>
-                    }
-                  </div>
-                  <div class="text-xs text-gray-500 tabular-nums">
-                    @if (side.wins !== null && side.losses !== null) {
-                      <span class="font-semibold text-gray-700">{{ side.wins }}–{{ side.losses }}</span> ·
-                    }
-                    <span class="whitespace-nowrap">line {{ side.winOverUnder }}</span>
-                    @if (side.projectedWins !== null) {
-                      · <span class="whitespace-nowrap" [attr.title]="'On pace for ' + side.projectedWins + ' wins'">pace {{ side.projectedWins }}</span>
                     }
                   </div>
                 </div>
