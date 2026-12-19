@@ -1,4 +1,8 @@
-<header class="flex items-center py-3 px-5">
-    <h1 class="font-semibold text-lg text-gray-800 mr-1">Over Under League</h1>
-    <img src="assets/logo.png" height="18px" width="18px" alt="basketball"/>
+<header class="flex items-center justify-between gap-4 px-4 sm:px-6 py-5 border-b border-gray-200">
+    <h1 class="text-[17px] min-[360px]:text-[19px] font-extrabold uppercase tracking-[0.06em] text-gray-900 leading-none">
+        <span class="sr-only">Over Under League</span>
+        <!-- The basketball stands in for the O of "Over". -->
+        <span class="flex items-center whitespace-nowrap" aria-hidden="true"><img src="assets/logo.svg" class="size-[1em] mr-px" alt="">ver Under League</span>
+    </h1>
+    <span class="text-[13px] text-gray-500 tabular-nums whitespace-nowrap">{{ season }}</span>
 </header>
