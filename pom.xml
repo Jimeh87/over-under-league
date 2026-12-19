@@ -16,7 +16,7 @@
 	<description>Over/under league service</description>
 	<properties>
 		<java.version>25</java.version>
-		<selenium.version>4.55.0</selenium.version>
+		<!-- <selenium.version>4.55.0</selenium.version> -->
 	</properties>
 	<dependencies>
 		<dependency>
@@ -40,6 +40,8 @@
 			<artifactId>lombok</artifactId>
 			<scope>provided</scope>
 		</dependency>
+		<!-- Selenium scrapers (integration/nbascraper, integration/tsnscraper) are disabled: standings come
+		     from the Bell Media feed. To re-enable, uncomment these and remove the compiler excludes below.
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-java</artifactId>
@@ -50,6 +52,7 @@
 			<artifactId>webdrivermanager</artifactId>
 			<version>6.4.1</version>
 		</dependency>
+		-->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
@@ -151,6 +154,19 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<configuration>
 					<!-- JDK 23+ no longer runs annotation processors found on the classpath -->
+					<!-- Selenium scrapers are kept in the source but not compiled (their dependencies are commented out above) -->
+					<excludes>
+						<exclude>com/overunderleague/util/WebDriverFactory.java</exclude>
+						<exclude>com/overunderleague/integration/nbascraper/**</exclude>
+						<exclude>com/overunderleague/integration/tsnscraper/**</exclude>
+						<exclude>com/overunderleague/integration/clientbridge/nbascraper/**</exclude>
+						<exclude>com/overunderleague/integration/clientbridge/tsnscraper/**</exclude>
+					</excludes>
+					<testExcludes>
+						<testExclude>com/overunderleague/integration/NbaStandingsScraperTest.java</testExclude>
+						<testExclude>com/overunderleague/integration/TsnNbaStandingsScraperTest.java</testExclude>
+						<testExclude>com/overunderleague/integration/clientbridge/tsnscraper/**</testExclude>
+					</testExcludes>
 					<annotationProcessorPaths>
 						<path>
 							<groupId>org.projectlombok</groupId>
