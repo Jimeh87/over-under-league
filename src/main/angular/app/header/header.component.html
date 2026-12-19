@@ -1,8 +1,9 @@
 <header class="flex items-center justify-between gap-4 px-6 max-[359px]:px-3 py-5 border-b border-gray-200">
     <h1 class="text-[17px] min-[360px]:text-[19px] font-extrabold uppercase tracking-[0.06em] text-gray-900 leading-none">
         <span class="sr-only">Over Under League</span>
-        <!-- The basketball stands in for the O of "Over". -->
-        <span class="flex items-center whitespace-nowrap" aria-hidden="true"><img src="assets/logo.svg" class="size-[1em] mr-px" alt="">ver Under League</span>
+        <!-- The O of "Over" is filled with a basketball: the real letter sits on top, so its stroke outlines the
+             ball in whatever font the device renders. The ball is sized to the middle of the O's stroke. -->
+        <span class="whitespace-nowrap" aria-hidden="true"><span class="inline-grid"><img src="assets/logo.svg" class="col-start-1 row-start-1 self-baseline justify-self-center size-[0.56em] -translate-y-[0.08em]" alt=""><span class="col-start-1 row-start-1 self-baseline">O</span></span>ver Under League</span>
     </h1>
     <span class="text-[13px] text-gray-500 tabular-nums whitespace-nowrap">{{ season }}</span>
 </header>
