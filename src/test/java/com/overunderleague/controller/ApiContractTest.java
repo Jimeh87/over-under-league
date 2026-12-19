@@ -79,6 +79,14 @@ class ApiContractTest {
 	}
 
 	@Test
+	void staticFilesAreServedAsThemselves() throws Exception {
+		byte[] favicon = mockMvc.perform(get("/favicon.ico"))
+				.andExpect(status().isOk())
+				.andReturn().getResponse().getContentAsByteArray();
+		assertThat(favicon).isEqualTo(new ClassPathResource("static/favicon.ico").getContentAsByteArray());
+	}
+
+	@Test
 	void healthIsUp() throws Exception {
 		mockMvc.perform(get("/actuator/health"))
 				.andExpect(status().isOk())
