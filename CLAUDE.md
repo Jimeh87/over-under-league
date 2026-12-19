@@ -4,9 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-An NBA Over/Under League tracker — a full-stack Spring Boot + Angular app that fetches live NBA standings (via REST APIs and Selenium web scraping), compares them against CSV-defined over/under limits, and scores user picks. Deployed to DigitalOcean via CircleCI on every push to `master`.
+An NBA Over/Under League tracker — a full-stack Spring Boot + Angular app that fetches live NBA standings (from the Bell Media JSON feed behind TSN's standings page, with older REST clients and Selenium scrapers kept as fallbacks), compares them against CSV-defined over/under limits, and scores user picks. Deployed to DigitalOcean via CircleCI on every push to `master`.
 
 ## Commands
+
+Requires JDK 25 (Spring Boot 4.2; Lombok is wired as an annotation processor in `pom.xml`).
 
 ### Backend (Maven)
 ```bash
@@ -18,6 +20,8 @@ An NBA Over/Under League tracker — a full-stack Spring Boot + Angular app that
 ./mvnw test -Dtest=PaceCalculatorTest#testCalculate_...        # Run single test method
 ./mvnw verify                 # Run unit + integration tests (Surefire + Failsafe)
 ```
+
+`ApiContractTest` pins the JSON of `/api/user-scores`, `/api/over-under-teams`, the player-selections report, SPA fallback and actuator endpoints against fixtures in `src/test/resources/api-contract`. Re-record deliberately with `./mvnw test -Dtest=ApiContractTest -DrecordContract=true`.
 
 ### Frontend (Angular)
 ```bash
@@ -37,29 +41,31 @@ npm run watch   # Watch mode build
 **Data flow:** Angular → `GET /api/user-scores` → `UserStandingsController` → `UserStandingsService` combines NBA standings + CSV over/under limits + pace calculation → JSON response rendered in standings table.
 
 ### Backend packages (`src/main/java/com/overunderleague/`)
-- `core/overunder` — loads per-team over/under values from `over-under-2025.csv`
+- `core/overunder` — loads per-team over/under values from `over-under-2026.csv` (one CSV per season; the constant in `OverUnderService` picks it)
 - `core/standing` — NBA standings model
 - `core/overunderpace` — pace calculation (how far ahead/behind each team is vs their limit)
-- `core/userscore` — user picks from `user-picks-2025.csv` and scoring logic
-- `integration/nbaclient`, `nbaclient2` — two REST clients for NBA official data
+- `core/userscore` — user picks from `user-picks-2026.csv` (constant in `UserPicksService`) and scoring logic
+- `integration/bellmediaclient` — **active standings source**: REST client for `next-gen.sports.bellmedia.ca` (the feed TSN's standings widget uses); no browser needed
+- `integration/nbaclient`, `nbaclient2` — older REST clients for NBA official data (unused)
 - `integration/nbascraper` — Selenium-based scraper (fallback standings source)
-- `integration/tsnscraper` — TSN sports scraper (in progress, see untracked files)
+- `integration/tsnscraper` — Selenium scraper for the TSN standings page (fallback; starts Chrome, memory-heavy)
 - `controller` — REST endpoints (`/api/user-scores`, `/api/over-under-pace`)
+- `integration/clientbridge/*` — one adapter + `NbaStandingsProvider` per source, mapping it to `NbaTeamStanding`
 - `configuration` — Spring config including `NbaStandingsProviderConfiguration` (selects which data source to use)
-- `util/WebDriverFactory` — creates Chrome/Chromium WebDriver for scraping
+- `util/WebDriverFactory` — creates Chrome/Chromium WebDriver for scraping (single-process mode only when `CHROME_SINGLE_PROCESS=true`, set in the Dockerfile for gVisor)
 
 ### Frontend (`src/main/angular/`)
-Angular 18 app bootstrapped via `main.ts`. Main component is `app/standings` which calls `UserStandingsService`. The `hot-cold-icon` component renders visual over/under pace indicators.
+Angular 22 app (standalone components, `@if`/`@for` control flow, Tailwind 4 via `.postcssrc.json`; global styles in `styles.css`) bootstrapped via `main.ts`. Main component is `app/standings` which calls `UserStandingsService`. The `hot-cold-icon` component renders visual over/under pace indicators.
 
 ### Key config
-- `src/main/resources/application.properties` — NBA API URLs, scraper headless mode (`app.tsnscraper.headless`), cache settings
+- `src/main/resources/application.properties` — standings URLs (`app.bellmediaclient.standingsUrl` etc.), scraper headless mode (`app.tsnscraper.headless`)
 - `proxy.conf.json` — dev proxy routes `/api/**` to `localhost:8080`
 
 ### Build integration
-`frontend-maven-plugin` in `pom.xml` downloads Node v22.9.0 and runs `npm install` + `npm run build` as part of `./mvnw clean install`. Angular output lands in `target/classes/static/`, served by Spring Boot.
+`frontend-maven-plugin` in `pom.xml` downloads Node v24.24.0 and runs `npm install` + `npm run build` as part of `./mvnw clean install`. Angular output lands in `target/classes/static/`, served by Spring Boot.
 
 ### Docker
-The `Dockerfile` installs Chromium + ChromeDriver on Alpine JRE 21 so Selenium scraping works in the container.
+The `Dockerfile` uses Alpine JRE 25 and still installs Chromium + ChromeDriver so the Selenium fallback scrapers can run in the container (unused while the Bell Media client is active).
 
 ## Deployment
 
