@@ -30,6 +30,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * Pins the HTTP behaviour the Angular page and DigitalOcean rely on, so dependency upgrades
  * (e.g. Jackson 3 in Spring Boot 4) can't change it unnoticed.
  *
+ * <p>JSON is compared with JSONAssert in STRICT mode: every field, value, null and array order must
+ * match, but numbers are compared by value, so textual formatting ({@code 1.0} vs {@code 1}),
+ * whitespace and object key order are not pinned.
+ *
  * <p>Fixtures live in {@code src/test/resources/api-contract}. To re-record them deliberately,
  * run with {@code -DrecordContract=true}.
  */

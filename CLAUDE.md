@@ -21,7 +21,7 @@ Requires JDK 25 (Spring Boot 4.2; Lombok is wired as an annotation processor in 
 ./mvnw verify                 # Run unit + integration tests (Surefire + Failsafe)
 ```
 
-`ApiContractTest` pins the JSON of `/api/user-scores`, `/api/over-under-teams`, the player-selections report, SPA fallback and actuator endpoints against fixtures in `src/test/resources/api-contract`. Re-record deliberately with `./mvnw test -Dtest=ApiContractTest -DrecordContract=true`.
+`ApiContractTest` pins the JSON of `/api/user-scores`, `/api/over-under-teams`, the player-selections report, SPA fallback and actuator endpoints against fixtures in `src/test/resources/api-contract` (JSON is compared by structure and value, so number formatting such as `1.0` vs `1` is not pinned). Re-record deliberately with `./mvnw test -Dtest=ApiContractTest -DrecordContract=true`.
 
 ### Frontend (Angular)
 ```bash
@@ -38,7 +38,7 @@ npm run watch   # Watch mode build
 
 ## Architecture
 
-**Data flow:** Angular → `GET /api/user-scores` → `UserStandingsController` → `UserStandingsService` combines NBA standings + CSV over/under limits + pace calculation → JSON response rendered in standings table.
+**Data flow:** Angular → `GET /api/user-scores` → `UserScoreController` → `UserStandingsService` combines NBA standings + CSV over/under limits + pace calculation → JSON response rendered in standings table.
 
 ### Backend packages (`src/main/java/com/overunderleague/`)
 - `core/overunder` — loads per-team over/under values from `over-under-2026.csv` (one CSV per season; the constant in `OverUnderService` picks it)
@@ -47,8 +47,8 @@ npm run watch   # Watch mode build
 - `core/userscore` — user picks from `user-picks-2026.csv` (constant in `UserPicksService`) and scoring logic
 - `integration/bellmediaclient` — **active standings source**: REST client for `next-gen.sports.bellmedia.ca` (the feed TSN's standings widget uses); no browser needed
 - `integration/nbaclient`, `nbaclient2` — older REST clients for NBA official data (unused)
-- `integration/nbascraper`, `integration/tsnscraper` (+ their `clientbridge` packages, `util/WebDriverFactory`) — Selenium scrapers, **currently excluded from the build**: their dependencies are commented out in `pom.xml` and `maven-compiler-plugin` excludes them (and their tests). Re-enable by uncommenting the deps, removing the excludes, and restoring Chromium in the `Dockerfile`. They start Chrome and are memory-heavy.
-- `controller` — REST endpoints (`/api/user-scores`, `/api/over-under-pace`)
+- `integration/nbascraper`, `integration/tsnscraper` (+ their `clientbridge` packages, `util/WebDriverFactory`) — Selenium scrapers, **currently excluded from the build**: their dependencies are commented out in `pom.xml` and `maven-compiler-plugin` excludes them (and their tests). Re-enable by following the comment above the commented-out deps in `pom.xml` (deps + `selenium.version`, compiler excludes, scraper lines in `application.properties`, the `tsnStandings` cache, Chromium in the `Dockerfile`). They start Chrome and are memory-heavy.
+- `controller` — REST endpoints (`/api/user-scores`, `/api/over-under-teams`, `/api/reports/player-selections`)
 - `integration/clientbridge/*` — one adapter + `NbaStandingsProvider` per source, mapping it to `NbaTeamStanding`
 - `configuration` — Spring config including `NbaStandingsProviderConfiguration` (selects which data source to use)
 
@@ -56,7 +56,7 @@ npm run watch   # Watch mode build
 Angular 22 app (standalone components, `@if`/`@for` control flow, Tailwind 4 via `.postcssrc.json`; global styles in `styles.css`) bootstrapped via `main.ts`. Main component is `app/standings` which calls `UserStandingsService`. The `hot-cold-icon` component renders visual over/under pace indicators.
 
 ### Key config
-- `src/main/resources/application.properties` — standings URLs (`app.bellmediaclient.standingsUrl` etc.), scraper headless mode (`app.tsnscraper.headless`)
+- `src/main/resources/application.properties` — standings URLs (`app.bellmediaclient.standingsUrl` etc.), scraper headless mode (`app.tsnscraper.headless`, commented out while scrapers are disabled)
 - `proxy.conf.json` — dev proxy routes `/api/**` to `localhost:8080`
 
 ### Build integration

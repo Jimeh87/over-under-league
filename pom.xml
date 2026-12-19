@@ -41,7 +41,9 @@
 			<scope>provided</scope>
 		</dependency>
 		<!-- Selenium scrapers (integration/nbascraper, integration/tsnscraper) are disabled: standings come
-		     from the Bell Media feed. To re-enable, uncomment these and remove the compiler excludes below.
+		     from the Bell Media feed. To re-enable, uncomment these and the selenium.version property above,
+		     remove the compiler excludes below, restore the commented-out scraper lines in application.properties,
+		     add the "tsnStandings" cache back in CacheConfiguration, and restore Chromium in the Dockerfile.
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-java</artifactId>
@@ -153,7 +155,6 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<configuration>
-					<!-- JDK 23+ no longer runs annotation processors found on the classpath -->
 					<!-- Selenium scrapers are kept in the source but not compiled (their dependencies are commented out above) -->
 					<excludes>
 						<exclude>com/overunderleague/util/WebDriverFactory.java</exclude>
@@ -167,6 +168,7 @@
 						<testExclude>com/overunderleague/integration/TsnNbaStandingsScraperTest.java</testExclude>
 						<testExclude>com/overunderleague/integration/clientbridge/tsnscraper/**</testExclude>
 					</testExcludes>
+					<!-- JDK 23+ no longer runs annotation processors found on the classpath -->
 					<annotationProcessorPaths>
 						<path>
 							<groupId>org.projectlombok</groupId>
@@ -186,7 +188,6 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
-					<executable>false</executable>
 					<image>
 						<name>overunderleague</name>
 					</image>

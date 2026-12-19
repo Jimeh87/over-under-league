@@ -15,7 +15,8 @@ public class CacheConfiguration {
 
 	@Bean
 	public CacheManager nbaStandingsCacheManager() {
-		CaffeineCacheManager cacheManager = new CaffeineCacheManager("nbaStandings", "tsnStandings", "bellMediaStandings");
+		// "tsnStandings" (TsnNbaStandingsScraper) is left out while the Selenium scrapers are excluded from the build
+		CaffeineCacheManager cacheManager = new CaffeineCacheManager("nbaStandings", "bellMediaStandings");
 		cacheManager.setCaffeine(Caffeine.newBuilder()
 				.expireAfterWrite(60, TimeUnit.MINUTES));
 		return cacheManager;

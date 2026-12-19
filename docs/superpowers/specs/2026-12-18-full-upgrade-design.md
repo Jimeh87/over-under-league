@@ -8,6 +8,7 @@ versions near or past end of support so the project doesn't need attention again
 ## Goals
 - Java 25 (compile target, Docker runtime, CircleCI image)
 - Spring Boot 3.4.1 → 4.2.x, plus Lombok, Selenium, Caffeine, WebDriverManager, Maven plugins and wrapper
+  (Selenium/WebDriverManager were later dropped from the build — see Amendments)
 - Angular 18 → 22, stepped one major at a time with `ng update`; Node 22.9 → 24 LTS in the Maven build
 - Tailwind 3 → 4
 
@@ -20,7 +21,8 @@ versions near or past end of support so the project doesn't need attention again
 - Anything lands on `master` before it has been built, tested and eyeballed locally.
 
 ## Constraints
-- Deployed image is Alpine + Chromium + ChromeDriver; Selenium scraping must keep working in it.
+- ~~Deployed image is Alpine + Chromium + ChromeDriver; Selenium scraping must keep working in it.~~
+  Superseded — see Amendments.
 - CircleCI builds on every push; deploy from DigitalOcean is manual.
 
 ## Approaches
@@ -43,3 +45,12 @@ The 2026 season data was committed and pushed to `master` separately (445f67a).
 ## Left to the builder
 Exact patch versions; how to resolve deprecations each upgrade surfaces; whether
 `spring-boot-properties-migrator` stays (remove once its warnings are clear).
+
+## Amendments
+- **Selenium scrapers excluded from the build (approved by Jim during the upgrade).** The Chrome-based
+  scraper used too much memory in production, so standings now come from the Bell Media JSON feed
+  (`integration/bellmediaclient`, merged to `master` in 91b8533). The scraper code stays in the source
+  but is no longer compiled: the Selenium and WebDriverManager dependencies are commented out in
+  `pom.xml`, `maven-compiler-plugin` excludes the scraper packages and tests, scraper config lines are
+  commented out, and Chromium is commented out of the `Dockerfile`. The Selenium constraint above and
+  the Selenium/WebDriverManager upgrades no longer apply; re-enabling is documented in `pom.xml`.

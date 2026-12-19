@@ -26,7 +26,7 @@
 
 ## Review Focus
 
-1. **JSON from `/api/user-scores`, `/api/over-under-teams` changes under Jackson 3** (Boot 4) — field names, number formatting of `BigDecimal`, enum values, nulls. The Angular page reads these by name; any drift breaks it silently. → contract test, Task 1.
+1. **JSON from `/api/user-scores`, `/api/over-under-teams` changes under Jackson 3** (Boot 4) — field names, number formatting of `BigDecimal`, enum values, nulls. The Angular page reads these by name; any drift breaks it silently. → contract test, Task 1. (The test compares JSON by structure and value — numbers by value — so a change in number *formatting* alone, e.g. `1.0` → `1`, is not caught; the Angular page parses numbers, so that is harmless.)
 2. **Deep links / unknown paths stop falling back to `index.html`** (custom `PathResourceResolver` in `MvcConfiguration`) after Spring Framework 7. → contract test case, Task 1.
 3. **`/actuator/health` and `/actuator/info` stop answering** — DigitalOcean health checks depend on them. → contract test case, Task 1.
 4. **Live standings stop loading inside the Docker image** — the app now reads the Bell Media JSON feed (`BellMediaClient`, via `RestTemplate`), so Boot 4 / Jackson 3 must still deserialize it and HTTPS must work from the Alpine JRE. `BellMediaClientNbaStandingsProviderTest` covers deserialization against a saved response; the live call in the image is covered by the Docker smoke test, Task 6. (The TSN Chrome scraper stays in the code as an unused fallback; it only needs to keep compiling.)
