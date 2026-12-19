@@ -182,7 +182,7 @@ Live-game mapping (`statusId` other than 1/4) is inferred, not observed: no game
 
 **Files:**
 - Modify: `upcoming-games/upcoming-games.component.{html,ts}`, `src/main/angular/styles.css`
-- Create: `public/assets/check.svg` (authored: a light single-stroke check, `stroke="currentColor"`, `viewBox="0 0 16 16"`, 1rem, matching the chevrons' weight)
+- Create: `public/assets/check.svg` (authored: a light single-stroke check, `stroke="currentColor"`, `viewBox="0 0 16 16"`, 1rem, matching the chevrons' weight; a placeholder: Jim will swap in the Font Awesome Pro check later, same file name)
 
 Apply, in one pass (spec "UI review follow-ups"):
 - `<h2>` for the title (same classes) with a right-aligned `Pts if they win` label in the header row; sr-only `points if {team} win` after each value.
