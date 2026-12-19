@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-    <!-- Paper basketball. Its rim sits under the stroke of the header's own letter O, which outlines it. -->
+    <!-- Paper basketball inside a thin O; the header sizes it to the font's letter O. -->
     <defs><filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="2.4 1.8" numOctaves="3" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.88  1.1 0 0 0 -0.52" result="light"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.14  0 0 0 0 0.04  -1.1 0 0 0 0.42" result="dark"/><feMerge result="g"><feMergeNode in="light"/><feMergeNode in="dark"/></feMerge><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter></defs>
-    <clipPath id="b"><circle cx="12" cy="12" r="12"/></clipPath><circle cx="12" cy="12" r="12" fill="#E2773D" filter="url(#paper)"/><path d="M12 0V24M0 12H24M4.08 2.88Q10.8 12 4.08 21.12M19.92 2.88Q13.2 12 19.92 21.12" fill="none" stroke="#7A3416" stroke-width="1.32" stroke-linecap="round" clip-path="url(#b)"/>
+    <clipPath id="b"><circle cx="12" cy="12" r="9.8"/></clipPath><circle cx="12" cy="12" r="9.8" fill="#E2773D" filter="url(#paper)"/><path d="M12 2.2V21.8M2.2 12H21.8M5.53 4.55Q11.02 12 5.53 19.45M18.47 4.55Q12.98 12 18.47 19.45" fill="none" stroke="#7A3416" stroke-width="1.08" stroke-linecap="round" clip-path="url(#b)"/>
+    <circle cx="12" cy="12" r="10.7" fill="none" stroke="#111827" stroke-width="1.9"/>
 </svg>
