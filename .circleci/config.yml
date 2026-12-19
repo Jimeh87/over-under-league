@@ -46,10 +46,15 @@ jobs:
           name: Tag docker image
           command: |
             docker tag overunderleague:latest "$DOCKER_USERNAME"/overunderleague:latest
+            docker tag overunderleague:latest "$DOCKER_USERNAME"/overunderleague:"$CIRCLE_SHA1"
       - run:
           name: Push docker image
           command: |
             docker push "$DOCKER_USERNAME"/overunderleague:latest
+            docker push "$DOCKER_USERNAME"/overunderleague:"$CIRCLE_SHA1"
+      - run:
+          name: Deploy to DigitalOcean App Platform
+          command: scripts/deploy-app-platform.sh
 
 workflows:
   version: 2

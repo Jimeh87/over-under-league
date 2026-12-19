@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-An NBA Over/Under League tracker — a full-stack Spring Boot + Angular app that fetches live NBA standings (from the Bell Media JSON feed behind TSN's standings page, with older REST clients and Selenium scrapers kept in the source as fallbacks), compares them against CSV-defined over/under limits, and scores user picks. Deployed to DigitalOcean via CircleCI on every push to `master`.
+An NBA Over/Under League tracker — a full-stack Spring Boot + Angular app that fetches live NBA standings (from the Bell Media JSON feed behind TSN's standings page, with older REST clients and Selenium scrapers kept in the source as fallbacks), compares them against CSV-defined over/under limits, and scores user picks. Deployed to DigitalOcean App Platform automatically by CircleCI on every push to `master`.
 
 ## Commands
 
@@ -67,4 +67,4 @@ The `Dockerfile` uses Alpine JRE 25. The Chromium + ChromeDriver install (and `C
 
 ## Deployment
 
-Push to `master` → CircleCI builds + tests → pushes Docker image to Docker Hub → **manually** deploy from DigitalOcean dashboard.
+Push to `master` → CircleCI builds + tests → pushes the Docker image to Docker Hub (tagged `latest` and the commit SHA) → `scripts/deploy-app-platform.sh` starts a DigitalOcean App Platform deployment and waits for it to go live (the job fails if it doesn't). Needs `DIGITALOCEAN_ACCESS_TOKEN` and `DO_APP_ID` set in the CircleCI project's environment variables. A manual redeploy from the DigitalOcean dashboard still works.
