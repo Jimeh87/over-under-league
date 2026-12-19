@@ -137,11 +137,11 @@ class PaceCalculatorTest {
 	}
 
 	@Test
-	void projectedFinal_BlendsRecordWithLine() {
-		// The line counts as 30 games at its own rate: (6 + 30 × 45.5/82) / 40 = 0.5662 for the last 72 games
+	void projectedFinal_CarriesTheRecordOverTheSeason() {
+		// 6–4 is a 60% pace: 0.6 × 82 = 49.2 wins, 3.7 above a 45.5 line
 		double projected = PaceCalculator.builder().wins(6).loses(4).overUnder(45.5).build().calculateProjectedFinal();
 
-		assertEquals(1.2634, projected, 0.0001);
+		assertEquals(3.7, projected, 0.0001);
 	}
 
 	@Test

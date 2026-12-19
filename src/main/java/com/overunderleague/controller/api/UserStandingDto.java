@@ -13,7 +13,7 @@ public class UserStandingDto {
 	private String userNickname;
 	/** One decimal place. */
 	private BigDecimal points;
-	/** Where the points are headed at season's end, one decimal place: see PaceCalculator#calculateProjectedFinal. */
+	/** The points at season's end if every team keeps its current record, one decimal place. */
 	private BigDecimal projectedPoints;
 	private TeamTemperatureDto temperature;
 	private List<UserTeamScoreDto> teamScores = new ArrayList<>();

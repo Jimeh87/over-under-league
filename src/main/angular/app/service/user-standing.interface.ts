@@ -1,7 +1,7 @@
 export interface UserStanding {
     userNickname: string;
     points: number;
-    /** Where the points are headed at season's end (records so far blended with preseason lines). */
+    /** The points at season's end if every team keeps its current record. */
     projectedPoints: number;
     temperature: TeamTemperature;
     teamScores: TeamScore[];

@@ -92,9 +92,9 @@ class UserStandingsServiceTest {
 
 		List<UserStandingDto> standings = service.list();
 
-		// Celtics Over projects +1.2634, Knicks Under −1.6049: Ann −0.34 → −0.3; Bob +1.6
+		// 6–4 paces to 49.2 wins: Celtics Over 49.2 − 45.5 = +3.7, Knicks Under −(49.2 − 44.5) = −4.7; Ann −1.0, Bob +4.7
 		assertThat(standings).extracting(UserStandingDto::getUserNickname, UserStandingDto::getProjectedPoints)
-				.containsExactlyInAnyOrder(tuple("Ann", new BigDecimal("-0.3")), tuple("Bob", new BigDecimal("1.6")));
+				.containsExactlyInAnyOrder(tuple("Ann", new BigDecimal("-1.0")), tuple("Bob", new BigDecimal("4.7")));
 	}
 
 	private void teams(OverUnderTeamPaceDto... teams) {
