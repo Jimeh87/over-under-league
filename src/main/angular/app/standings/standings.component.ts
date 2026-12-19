@@ -25,11 +25,6 @@ export class StandingsComponent {
     @Input()
     standings!: UserStanding[];
 
-    /** Once every one of a member's teams has played all 82 games their total is a whole number. */
-    seasonOver(standing: UserStanding): boolean {
-        return standing.teamScores.every(teamScore => teamScore.wins + teamScore.loses >= 82);
-    }
-
     @ViewChildren(ExpandCollapseRowDirective)
     expandCollapseRows!: QueryList<ExpandCollapseRowDirective>;
 

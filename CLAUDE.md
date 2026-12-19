@@ -44,7 +44,7 @@ npm run watch   # Watch mode build
 - `core/overunder` — loads per-team over/under values from `over-under-2026.csv` (one CSV per season; the constant in `OverUnderService` picks it)
 - `core/standing` — NBA standings model
 - `core/overunderpace` — pace calculation (how far ahead/behind each team is vs their limit)
-- `core/userscore` — user picks from `user-picks-2026.csv` (constant in `UserPicksService`) and scoring logic
+- `core/userscore` — user picks from `user-picks-2026.csv` (constant in `UserPicksService`) and scoring logic. A pick's points are wins ahead of (Over) or behind (Under) its line's pace so far, `wins − line × gamesPlayed / 82`, kept unrounded: each pick and each total is shown to one decimal (also at season end, when picks land on a half, e.g. +6.5) and the table is ordered by the unrounded totals
 - `integration/bellmediaclient` — **active standings and schedule source**: REST client for `next-gen.sports.bellmedia.ca` (the feed TSN's standings widget uses); no browser needed. Schedule cached 5 minutes per date (`bellMediaSchedule`), standings 60.
 - `integration/nbaclient`, `nbaclient2` — older REST clients for NBA official data (unused)
 - `integration/nbascraper`, `integration/tsnscraper` (+ their `clientbridge` packages, `util/WebDriverFactory`) — Selenium scrapers, **currently excluded from the build**: their dependencies are commented out in `pom.xml` and `maven-compiler-plugin` excludes them (and their tests). Re-enable by following the comment above the commented-out deps in `pom.xml` (deps + `selenium.version`, compiler excludes, scraper lines in `application.properties`, the `tsnStandings` cache, Chromium in the `Dockerfile`). They start Chrome and are memory-heavy.
