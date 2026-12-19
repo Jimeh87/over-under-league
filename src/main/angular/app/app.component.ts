@@ -1,5 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {RouterOutlet} from '@angular/router';
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {UserStandingsService} from "./service/user-standings.service";
 import {UserStanding} from "./service/user-standing.interface";
 import {HeaderComponent} from "./header/header.component";
@@ -10,9 +9,9 @@ import {LOADING_MESSAGES} from "./loading-messages.constants";
 
 @Component({
     selector: 'app-root',
-    standalone: true,
-    imports: [RouterOutlet, HeaderComponent, StandingsComponent, SvgComponent, FooterComponent],
+    imports: [HeaderComponent, StandingsComponent, SvgComponent, FooterComponent],
     templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit, OnDestroy {

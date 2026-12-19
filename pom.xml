@@ -91,10 +91,10 @@
 			<plugin>
 				<groupId>com.github.eirslett</groupId>
 				<artifactId>frontend-maven-plugin</artifactId>
-				<version>1.7.6</version>
+				<version>2.0.2</version>
 				<configuration>
-					<nodeVersion>v22.9.0</nodeVersion>
-					<nodeDownloadRoot>http://nodejs.org/dist/</nodeDownloadRoot>
+					<nodeVersion>v24.24.0</nodeVersion>
+					<nodeDownloadRoot>https://nodejs.org/dist/</nodeDownloadRoot>
 				</configuration>
 				<executions>
 					<execution>

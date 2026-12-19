@@ -1,6 +1,6 @@
-import {Component, Input, QueryList, ViewChildren} from '@angular/core';
+import {Component, Input, QueryList, ViewChildren, ChangeDetectionStrategy} from '@angular/core';
 import {HotColdIconComponent} from "../hot-cold-icon/hot-cold-icon.component";
-import {NgClass, NgIf, TitleCasePipe} from "@angular/common";
+import { NgClass, TitleCasePipe } from "@angular/common";
 import {SvgComponent} from "../svg/svg.component";
 import {WholeNumberPipe} from "../whole-number.pipe";
 import {UserStanding} from "../service/user-standing.interface";
@@ -9,27 +9,26 @@ import {animate, animateChild, query, style, transition, trigger} from "@angular
 
 @Component({
     selector: 'app-standings',
-    standalone: true,
     imports: [
-        HotColdIconComponent,
-        NgIf,
-        SvgComponent,
-        TitleCasePipe,
-        WholeNumberPipe,
-        ExpandCollapseRowDirective,
-        NgClass
-    ],
+    HotColdIconComponent,
+    SvgComponent,
+    TitleCasePipe,
+    WholeNumberPipe,
+    ExpandCollapseRowDirective,
+    NgClass
+],
     templateUrl: './standings.component.html',
     styleUrl: './standings.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
     animations: [
         trigger('collapse', [
             transition(':enter', [
-                style({height: '0px', minHeight: '0px', overflow: 'hidden', visibility: 'hidden'}),
-                animate('150ms ease-out', style({height: '*', visibility: '*'}))
+                style({ height: '0px', minHeight: '0px', overflow: 'hidden', visibility: 'hidden' }),
+                animate('150ms ease-out', style({ height: '*', visibility: '*' }))
             ]),
             transition(':leave', [
-                style({height: '*', minHeight: '*', visibility: '*', overflow: 'hidden'}),
-                animate('150ms ease-out', style({height: '0px', minHeight: '0px', visibility: 'hidden'}))
+                style({ height: '*', minHeight: '*', visibility: '*', overflow: 'hidden' }),
+                animate('150ms ease-out', style({ height: '0px', minHeight: '0px', visibility: 'hidden' }))
             ])
         ]),
         trigger('propagateAnimation', [
@@ -38,7 +37,6 @@ import {animate, animateChild, query, style, transition, trigger} from "@angular
             ])
         ])
     ]
-
 })
 export class StandingsComponent {
 

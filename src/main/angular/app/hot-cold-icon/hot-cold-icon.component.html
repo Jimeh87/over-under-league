@@ -1,2 +1,6 @@
-<app-svg *ngIf="temp?.temperature === 'HOT'" name="pepper-hot-duotone"></app-svg>
-<app-svg *ngIf="temp?.temperature === 'COLD'" name="snowflake-duotone"></app-svg>
+@if (temp?.temperature === 'HOT') {
+  <app-svg name="pepper-hot-duotone"></app-svg>
+}
+@if (temp?.temperature === 'COLD') {
+  <app-svg name="snowflake-duotone"></app-svg>
+}
