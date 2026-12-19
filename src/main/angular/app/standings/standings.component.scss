@@ -1,0 +1,42 @@
+// Expand/collapse of a player's picks: the panel's single grid row animates between 0fr and 1fr
+// (an animatable stand-in for height: 0 <-> auto). Angular adds collapse-enter / collapse-leave
+// via animate.enter / animate.leave and removes the row once the leave animation ends.
+.collapse-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.collapse-content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.collapse-enter {
+  animation: collapse-open 150ms ease-out;
+}
+
+.collapse-leave {
+  animation: collapse-close 150ms ease-out forwards;
+}
+
+@keyframes collapse-open {
+  from {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+  to {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+@keyframes collapse-close {
+  from {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  to {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+}

@@ -1,19 +1,16 @@
 import {
     Directive,
-    ElementRef,
     EmbeddedViewRef,
     EventEmitter,
     HostListener,
     Input,
     Output,
-    Renderer2,
     TemplateRef,
     ViewContainerRef
 } from '@angular/core';
 
 @Directive({
-    selector: '[appExpandCollapseRow]',
-    standalone: true
+    selector: '[appExpandCollapseRow]'
 })
 export class ExpandCollapseRowDirective {
 
@@ -24,9 +21,7 @@ export class ExpandCollapseRowDirective {
     private expanded: boolean = false;
     private expansionRowViewRef?: EmbeddedViewRef<any>;
 
-    constructor(private element: ElementRef,
-                private renderer: Renderer2,
-                private viewContainer: ViewContainerRef) {
+    constructor(private viewContainer: ViewContainerRef) {
     }
 
     @HostListener('click')
@@ -46,13 +41,10 @@ export class ExpandCollapseRowDirective {
         this.expanded = false;
         this.expandedChanged();
 
-        const rowElement = this.element.nativeElement;
-        requestAnimationFrame(() => {
-            this.expansionRowViewRef?.rootNodes.forEach(node =>
-                this.renderer.removeChild(rowElement.parent, node)
-            );
-            this.expansionRowViewRef = undefined;
-        });
+        // Destroying the view (rather than removing its DOM nodes) lets Angular run the
+        // template's animate.leave before the row disappears, and frees the view.
+        this.expansionRowViewRef.destroy();
+        this.expansionRowViewRef = undefined;
     }
 
     private expandedChanged() {
@@ -70,14 +62,8 @@ export class ExpandCollapseRowDirective {
         this.expanded = true;
         this.expandedChanged();
 
+        // The view container sits right after this row, so the expansion row renders beneath it.
         this.expansionRowViewRef = this.viewContainer.createEmbeddedView(this.template, this.context);
-        const rowElement = this.element.nativeElement;
-
-        requestAnimationFrame(() => {
-            this.expansionRowViewRef?.rootNodes.forEach(node =>
-                this.renderer.insertBefore(rowElement.parent, node, this.renderer.nextSibling(rowElement))
-            );
-        });
     }
 
     public isExpanded(): boolean {

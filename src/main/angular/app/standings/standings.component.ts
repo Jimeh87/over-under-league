@@ -5,7 +5,6 @@ import {SvgComponent} from "../svg/svg.component";
 import {WholeNumberPipe} from "../whole-number.pipe";
 import {UserStanding} from "../service/user-standing.interface";
 import {ExpandCollapseRowDirective} from "../expand-collapse-row.directive";
-import {animate, animateChild, query, style, transition, trigger} from "@angular/animations";
 
 @Component({
     selector: 'app-standings',
@@ -19,24 +18,7 @@ import {animate, animateChild, query, style, transition, trigger} from "@angular
 ],
     templateUrl: './standings.component.html',
     styleUrl: './standings.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    animations: [
-        trigger('collapse', [
-            transition(':enter', [
-                style({ height: '0px', minHeight: '0px', overflow: 'hidden', visibility: 'hidden' }),
-                animate('150ms ease-out', style({ height: '*', visibility: '*' }))
-            ]),
-            transition(':leave', [
-                style({ height: '*', minHeight: '*', visibility: '*', overflow: 'hidden' }),
-                animate('150ms ease-out', style({ height: '0px', minHeight: '0px', visibility: 'hidden' }))
-            ])
-        ]),
-        trigger('propagateAnimation', [
-            transition(':enter, :leave', [
-                query('@*', animateChild())
-            ])
-        ])
-    ]
+    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class StandingsComponent {
 
