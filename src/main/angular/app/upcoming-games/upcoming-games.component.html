@@ -63,9 +63,14 @@
                         [attr.role]="side.backers.length ? 'list' : null"
                         [attr.aria-label]="side.backers.length ? 'If ' + side.teamNickname + ' win' : null">
                     @for (backer of side.backers; track backer.userNickname) {
-                      <span role="listitem" class="sm:whitespace-nowrap">
+                      @let isMe = meService.me() === backer.userNickname;
+                      <span role="listitem" class="-mx-1.5 -my-0.5 px-1.5 py-0.5 rounded sm:whitespace-nowrap" [class.bg-gray-100]="isMe">
                         <span class="block sm:whitespace-nowrap">
-                          <span class="font-medium" [ngClass]="lost ? 'text-gray-500' : 'text-gray-800'">{{ backer.userNickname }}</span>
+                          <button type="button" class="font-medium cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+                                  [ngClass]="isMe ? 'text-gray-900' : lost ? 'text-gray-500' : 'text-gray-800'"
+                                  [attr.aria-pressed]="isMe"
+                                  [attr.title]="isMe ? 'Tap to stop highlighting your picks' : 'Tap if this is you to highlight your picks'"
+                                  (click)="meService.toggle(backer.userNickname)">{{ backer.userNickname }}</button>
                           <span class="ml-1 tabular-nums" [ngClass]="lost ? 'text-gray-500' : toneClass(backer.value)">{{ signed(backer.value) }}</span>
                           <span class="sr-only"> points if {{ side.teamNickname }} win</span>
                         </span>

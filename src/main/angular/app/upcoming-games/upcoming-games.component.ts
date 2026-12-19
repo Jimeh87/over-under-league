@@ -1,7 +1,8 @@
-import {ChangeDetectionStrategy, Component, computed, input} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, inject, input} from '@angular/core';
 import {DatePipe, NgClass, TitleCasePipe} from "@angular/common";
 import {UpcomingGame, UpcomingGamesState} from "../service/upcoming-games.interface";
 import {SvgComponent} from "../svg/svg.component";
+import {MeService} from "../service/me.service";
 
 @Component({
     selector: 'app-upcoming-games',
@@ -13,6 +14,8 @@ import {SvgComponent} from "../svg/svg.component";
 export class UpcomingGamesComponent {
 
     state = input.required<UpcomingGamesState>();
+
+    readonly meService = inject(MeService);
 
     /** The games' calendar date as a local Date, so formatting never shifts it across a time zone. */
     day = computed(() => {
