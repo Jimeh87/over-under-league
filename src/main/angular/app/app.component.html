@@ -7,6 +7,7 @@
             </div>
         } @else if (!loading) {
             <app-standings [standings]="standings"></app-standings>
+            <app-upcoming-games [state]="upcomingGames"></app-upcoming-games>
         } @else {
             <div class="loading-container">
                 <div class="loading-content">
