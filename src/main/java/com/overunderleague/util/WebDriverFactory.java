@@ -47,7 +47,12 @@ public class WebDriverFactory {
 		// Required under gVisor (DigitalOcean App Platform uses runsc):
 		// Chrome's zygote/renderer process forking is intercepted by gVisor as container
 		// creation, which fails. Running single-process prevents any forking.
-		options.addArguments("--single-process", "--no-zygote");
+		// Only enabled when asked for (the Dockerfile sets it): desktop Chrome crashes on
+		// the first navigation in single-process mode.
+		if (Boolean.parseBoolean(System.getenv("CHROME_SINGLE_PROCESS"))) {
+			options.addArguments("--single-process", "--no-zygote");
+			log.debug("Chrome single-process mode enabled via CHROME_SINGLE_PROCESS");
+		}
 		options.addArguments("--user-agent=" + USER_AGENT);
 
 		WebDriver driver = new ChromeDriver(options);

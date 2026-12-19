@@ -9,6 +9,8 @@ RUN apk add --no-cache \
 
 ENV CHROME_BIN=/usr/bin/chromium-browser
 ENV CHROMEDRIVER_PATH=/usr/bin/chromedriver
+# DigitalOcean App Platform runs containers under gVisor, which can't fork Chrome's processes
+ENV CHROME_SINGLE_PROCESS=true
 
 WORKDIR /app
 
