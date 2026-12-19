@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-An NBA Over/Under League tracker — a full-stack Spring Boot + Angular app that fetches live NBA standings (from the Bell Media JSON feed behind TSN's standings page, with older REST clients and Selenium scrapers kept as fallbacks), compares them against CSV-defined over/under limits, and scores user picks. Deployed to DigitalOcean via CircleCI on every push to `master`.
+An NBA Over/Under League tracker — a full-stack Spring Boot + Angular app that fetches live NBA standings (from the Bell Media JSON feed behind TSN's standings page, with older REST clients and Selenium scrapers kept in the source as fallbacks), compares them against CSV-defined over/under limits, and scores user picks. Deployed to DigitalOcean via CircleCI on every push to `master`.
 
 ## Commands
 
@@ -47,12 +47,10 @@ npm run watch   # Watch mode build
 - `core/userscore` — user picks from `user-picks-2026.csv` (constant in `UserPicksService`) and scoring logic
 - `integration/bellmediaclient` — **active standings source**: REST client for `next-gen.sports.bellmedia.ca` (the feed TSN's standings widget uses); no browser needed
 - `integration/nbaclient`, `nbaclient2` — older REST clients for NBA official data (unused)
-- `integration/nbascraper` — Selenium-based scraper (fallback standings source)
-- `integration/tsnscraper` — Selenium scraper for the TSN standings page (fallback; starts Chrome, memory-heavy)
+- `integration/nbascraper`, `integration/tsnscraper` (+ their `clientbridge` packages, `util/WebDriverFactory`) — Selenium scrapers, **currently excluded from the build**: their dependencies are commented out in `pom.xml` and `maven-compiler-plugin` excludes them (and their tests). Re-enable by uncommenting the deps, removing the excludes, and restoring Chromium in the `Dockerfile`. They start Chrome and are memory-heavy.
 - `controller` — REST endpoints (`/api/user-scores`, `/api/over-under-pace`)
 - `integration/clientbridge/*` — one adapter + `NbaStandingsProvider` per source, mapping it to `NbaTeamStanding`
 - `configuration` — Spring config including `NbaStandingsProviderConfiguration` (selects which data source to use)
-- `util/WebDriverFactory` — creates Chrome/Chromium WebDriver for scraping (single-process mode only when `CHROME_SINGLE_PROCESS=true`, set in the Dockerfile for gVisor)
 
 ### Frontend (`src/main/angular/`)
 Angular 22 app (standalone components, `@if`/`@for` control flow, Tailwind 4 via `.postcssrc.json`; global styles in `styles.css`) bootstrapped via `main.ts`. Main component is `app/standings` which calls `UserStandingsService`. The `hot-cold-icon` component renders visual over/under pace indicators.
@@ -65,7 +63,7 @@ Angular 22 app (standalone components, `@if`/`@for` control flow, Tailwind 4 via
 `frontend-maven-plugin` in `pom.xml` downloads Node v24.24.0 and runs `npm install` + `npm run build` as part of `./mvnw clean install`. Angular output lands in `target/classes/static/`, served by Spring Boot.
 
 ### Docker
-The `Dockerfile` uses Alpine JRE 25 and still installs Chromium + ChromeDriver so the Selenium fallback scrapers can run in the container (unused while the Bell Media client is active).
+The `Dockerfile` uses Alpine JRE 25. The Chromium + ChromeDriver install (and `CHROME_SINGLE_PROCESS=true`, needed under DigitalOcean's gVisor) is commented out while the Selenium scrapers are disabled.
 
 ## Deployment
 
