@@ -1,10 +1,9 @@
 <article class="mt-10 border-t border-gray-200">
-  <table class="w-full divide-y divide-gray-200">
-    <thead>
-      <tr class="text-xs font-medium text-gray-500 uppercase">
-        <th class="text-left px-6 py-4" colspan="2">Upcoming Games · {{ day() | date: 'EEE, MMM d' }}</th>
-      </tr>
-    </thead>
+  <div class="flex items-baseline justify-between gap-4 px-6 py-4 border-b border-gray-200 text-xs font-medium text-gray-500 uppercase">
+    <h2>Upcoming Games · {{ day() | date: 'EEE, MMM d' }}</h2>
+    <span class="whitespace-nowrap">Pts if they win</span>
+  </div>
+  <table class="w-full">
     <tbody class="divide-y divide-gray-200">
       @let current = state();
       @if (current.status === 'loading') {
@@ -16,56 +15,75 @@
           <td class="px-6 py-4 text-sm text-gray-500" colspan="2">Couldn't load today's games.</td>
         </tr>
       } @else {
-      @for (game of current.upcomingGames.games; track game.startTime + game.home.teamNickname) {
-        <tr>
-          <td class="pl-6 pr-1 sm:pr-6 py-3 text-sm whitespace-nowrap align-top tabular-nums">
-            @switch (game.state) {
-              @case ('LIVE') {
-                <div class="flex items-center gap-1.5 font-medium text-red-600">
-                  <span class="live-dot size-1.5 rounded-full bg-red-600" aria-hidden="true"></span>
-                  <span class="sr-only">Live, </span>{{ game.statusText }}
-                </div>
-              }
-              @case ('FINAL') {
-                <div class="text-gray-500">{{ game.statusText }}</div>
-              }
-              @default {
-                <div class="text-gray-500">{{ game.startTime | date: 'h:mm a' }}</div>
-                @if (game.broadcast) {
-                  <div class="text-xs font-medium text-gray-400">{{ game.broadcast }}</div>
+        @for (game of current.upcomingGames.games; track game.startTime + game.home.teamNickname) {
+          @let stacked = isStacked(game);
+          <tr>
+            <td class="pl-6 pr-1 sm:pr-6 py-3 text-sm whitespace-nowrap align-top tabular-nums">
+              @switch (game.state) {
+                @case ('LIVE') {
+                  <div class="flex items-center gap-1.5 font-medium text-gray-900">
+                    <span class="live-dot size-1.5 rounded-full bg-red-600" aria-hidden="true"></span>
+                    <span class="sr-only">Live, </span>{{ game.statusText }}
+                  </div>
+                }
+                @case ('FINAL') {
+                  <div class="text-gray-500">{{ game.statusText }}</div>
+                }
+                @default {
+                  @if (game.statusText) {
+                    <div class="text-gray-500">{{ game.statusText }}</div>
+                  } @else {
+                    <div class="text-gray-500">{{ game.startTime | date: 'h:mm a' }}</div>
+                  }
+                  @if (game.broadcast) {
+                    <div class="text-xs font-medium text-gray-500">{{ game.broadcast }}</div>
+                  }
                 }
               }
-            }
-          </td>
-          <td class="pl-4 pr-6 sm:px-6 py-3 w-full text-sm">
-            <!-- Phones: team | stacked names. Wider screens: one grid per game, a column per name, sized to its widest entry. -->
-            <div class="grid grid-cols-[6rem_1fr] sm:grid-cols-[6.5rem_repeat(var(--name-columns),max-content)] items-start gap-x-3 sm:gap-x-8 gap-y-2"
-                 [style.--name-columns]="nameColumns(game)">
-              @for (side of [game.away, game.home]; track $index) {
-                @let lost = game.state === 'FINAL' && !side.won;
-                <span class="font-medium sm:col-start-1" [class.text-gray-400]="lost">{{ side.teamNickname }}</span>
-                <span class="flex flex-col gap-y-2 sm:contents">
-                  @for (backer of side.backers; track backer.userNickname) {
-                    <span class="whitespace-nowrap">
-                      <span class="block">
-                        <span class="font-medium" [class.text-gray-800]="!lost" [class.text-gray-400]="lost">{{ backer.userNickname }}</span>
-                        <span class="ml-1 tabular-nums" [ngClass]="lost ? 'text-gray-400' : {'positive-number': backer.value > 0, 'negative-number': backer.value < 0}">{{ signed(backer.value) }}</span>
+            </td>
+            <td class="pl-4 pr-6 sm:px-6 py-3 w-full text-sm">
+              <!-- Phones (and games with 4+ names on a side): team | stacked names; under 360px, names go below their team.
+                   Wider screens: one grid per game, a column per name, sized to its widest entry. -->
+              <div class="grid items-start gap-x-3 gap-y-2 max-[359px]:grid-cols-1"
+                   [ngClass]="stacked ? 'grid-cols-[6rem_minmax(0,1fr)]' : 'grid-cols-[6rem_minmax(0,1fr)] sm:grid-cols-[6.5rem_repeat(var(--name-columns),max-content)] sm:gap-x-8'"
+                   [style.--name-columns]="nameColumns(game)">
+                @for (side of [game.away, game.home]; track $index) {
+                  @let final = game.state === 'FINAL';
+                  @let lost = final && !side.won;
+                  <span class="flex items-center gap-1 font-semibold" [ngClass]="{'sm:col-start-1': !stacked, 'text-gray-900': !lost, 'text-gray-500': lost}">
+                    {{ side.teamNickname }}
+                    @if (final && side.won) {
+                      <app-svg name="check" class="text-gray-500" aria-hidden="true"></app-svg>
+                    }
+                    @if (final) {
+                      <span class="sr-only">{{ side.won ? 'won' : 'lost' }}</span>
+                    }
+                  </span>
+                  <span class="flex flex-col gap-y-2 max-[359px]:pl-3" [class.sm:contents]="!stacked"
+                        [attr.role]="side.backers.length ? 'list' : null"
+                        [attr.aria-label]="side.backers.length ? 'If ' + side.teamNickname + ' win' : null">
+                    @for (backer of side.backers; track backer.userNickname) {
+                      <span role="listitem" class="sm:whitespace-nowrap">
+                        <span class="block sm:whitespace-nowrap">
+                          <span class="font-medium" [ngClass]="lost ? 'text-gray-500' : 'text-gray-800'">{{ backer.userNickname }}</span>
+                          <span class="ml-1 tabular-nums" [ngClass]="lost ? 'text-gray-500' : toneClass(backer.value)">{{ signed(backer.value) }}</span>
+                          <span class="sr-only"> points if {{ side.teamNickname }} win</span>
+                        </span>
+                        @for (pick of backer.picks; track pick.teamNickname) {
+                          <span class="block text-xs font-medium text-gray-500">{{ pick.teamNickname }} {{ pick.wager | titlecase }} {{ pick.winOverUnder }}</span>
+                        }
                       </span>
-                      @for (pick of backer.picks; track pick.teamNickname) {
-                        <span class="block text-xs font-medium" [class.text-gray-500]="!lost" [class.text-gray-400]="lost">{{ pick.teamNickname }} {{ pick.wager | titlecase }}</span>
-                      }
-                    </span>
-                  }
-                </span>
-              }
-            </div>
-          </td>
-        </tr>
-      } @empty {
-        <tr>
-          <td class="px-6 py-4 text-sm text-gray-500" colspan="2">No games with league picks today.</td>
-        </tr>
-      }
+                    }
+                  </span>
+                }
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="px-6 py-4 text-sm text-gray-500" colspan="2">No games with league picks today.</td>
+          </tr>
+        }
       }
     </tbody>
   </table>

@@ -1,4 +1,4 @@
-import {Component, Input, OnChanges, ChangeDetectionStrategy} from '@angular/core';
+import {Component, Input, OnChanges, ChangeDetectionStrategy, signal} from '@angular/core';
 import {SafeHtml} from '@angular/platform-browser';
 import {SvgService} from "../svg.service";
 
@@ -6,12 +6,13 @@ import {SvgService} from "../svg.service";
     selector: 'app-svg',
     imports: [],
     changeDetection: ChangeDetectionStrategy.Eager,
-    template: `<div [innerHTML]="svgIcon"></div>`
+    template: `<div [innerHTML]="svgIcon()"></div>`
 })
 export class SvgComponent implements OnChanges {
     @Input() name?: string;
 
-    svgIcon?: SafeHtml;
+    /** A signal, so the icon appears when it loads even inside an OnPush parent. */
+    svgIcon = signal<SafeHtml | undefined>(undefined);
 
     constructor(private svgService: SvgService) {
     }
@@ -19,12 +20,12 @@ export class SvgComponent implements OnChanges {
     public ngOnChanges(): void {
         if (!this.name) {
             console.log(`Svg name is missing.`);
-            this.svgIcon = '';
+            this.svgIcon.set('');
             return;
         }
 
         this.svgService.get(this.name)
-            .subscribe(svgIcon => this.svgIcon = svgIcon);
+            .subscribe(svgIcon => this.svgIcon.set(svgIcon));
     }
 
 }

@@ -41,7 +41,7 @@
 }
 
 .negative-number {
-  color: red;
+  color: var(--color-red-700);
 }
 
 .neutral-number {
