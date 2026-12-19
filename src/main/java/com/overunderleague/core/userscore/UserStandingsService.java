@@ -71,9 +71,11 @@ public class UserStandingsService {
 	private Scored<UserStandingDto> toUserScore(UserPicksDto userPick, List<Scored<UserTeamScoreDto>> userTeamScores) {
 		double points = userTeamScores.stream().mapToDouble(Scored::exactPoints).sum();
 		List<UserTeamScoreDto> teamScores = userTeamScores.stream().map(Scored::dto).collect(toList());
+		double projectedPoints = teamScores.stream().mapToDouble(UserStandingsService::projectedPoints).sum();
 		return new Scored<>(new UserStandingDto()
 				.setUserNickname(userPick.getUserNickname())
 				.setPoints(oneDecimal(points))
+				.setProjectedPoints(oneDecimal(projectedPoints))
 				.setTemperature(calculateUserTemperature(teamScores))
 				.setTeamScores(teamScores), points);
 	}
@@ -91,6 +93,16 @@ public class UserStandingsService {
 				.overUnder(teamPace.getWinOverUnder().doubleValue())
 				.build()
 				.calculateExact();
+	}
+
+	private static double projectedPoints(UserTeamScoreDto teamScore) {
+		double projected = PaceCalculator.builder()
+				.wins(teamScore.getWins())
+				.loses(teamScore.getLoses())
+				.overUnder(teamScore.getWinOverUnder().doubleValue())
+				.build()
+				.calculateProjectedFinal();
+		return teamScore.getWager().toPoints(projected);
 	}
 
 	private static BigDecimal oneDecimal(double points) {

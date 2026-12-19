@@ -136,4 +136,26 @@ class PaceCalculatorTest {
 		assertEquals(expectedPace, pace, "expected pace");
 	}
 
+	@Test
+	void projectedFinal_BlendsRecordWithLine() {
+		// The line counts as 30 games at its own rate: (6 + 30 × 45.5/82) / 40 = 0.5662 for the last 72 games
+		double projected = PaceCalculator.builder().wins(6).loses(4).overUnder(45.5).build().calculateProjectedFinal();
+
+		assertEquals(1.2634, projected, 0.0001);
+	}
+
+	@Test
+	void projectedFinal_BeforeFirstGameIsZero() {
+		double projected = PaceCalculator.builder().wins(0).loses(0).overUnder(45.5).build().calculateProjectedFinal();
+
+		assertEquals(0, projected, 0.0001);
+	}
+
+	@Test
+	void projectedFinal_AfterLastGameIsTheResult() {
+		double projected = PaceCalculator.builder().wins(50).loses(32).overUnder(43.5).build().calculateProjectedFinal();
+
+		assertEquals(6.5, projected, 0.0001);
+	}
+
 }

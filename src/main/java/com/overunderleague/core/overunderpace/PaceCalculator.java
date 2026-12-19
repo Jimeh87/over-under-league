@@ -6,6 +6,12 @@ import lombok.Builder;
 public class PaceCalculator {
 
 	public static final int TOTAL_GAMES = 82;
+	/**
+	 * How many games of results the preseason line is worth when projecting a team's final wins. Early on a record
+	 * is a small sample, so the line counts as about this many games played at its own rate; by season's end the
+	 * record has taken over. Chosen from how far preseason win totals typically miss (around 7 wins over 82 games).
+	 */
+	static final int LINE_WEIGHT_IN_GAMES = 30;
 
 	private final double wins;
 	private final double loses;
@@ -30,5 +36,16 @@ public class PaceCalculator {
 		double currentWinPercentage = currentTotalGames != 0 ? wins / currentTotalGames : overUnderWinPercentage;
 
 		return (currentWinPercentage - overUnderWinPercentage) * currentTotalGames;
+	}
+
+	/**
+	 * Projected wins above (or below, if negative) the line at the end of the season: the wins so far plus the
+	 * remaining games at a rate blending the record with the line ({@link #LINE_WEIGHT_IN_GAMES}).
+	 */
+	public double calculateProjectedFinal() {
+		double played = wins + loses;
+		double lineRate = overUnder / TOTAL_GAMES;
+		double blendedRate = (wins + LINE_WEIGHT_IN_GAMES * lineRate) / (played + LINE_WEIGHT_IN_GAMES);
+		return wins + (TOTAL_GAMES - played) * blendedRate - overUnder;
 	}
 }

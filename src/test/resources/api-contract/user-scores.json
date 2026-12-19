@@ -1,5 +1,6 @@
 [
   {
+    "projectedPoints": 41.1,
     "teamScores": [
       {
         "wager": "OVER",
@@ -72,6 +73,7 @@
     "points": 22
   },
   {
+    "projectedPoints": -2,
     "teamScores": [
       {
         "wager": "OVER",
@@ -144,6 +146,7 @@
     "points": -1.3
   },
   {
+    "projectedPoints": -5.4,
     "teamScores": [
       {
         "wager": "OVER",
@@ -216,6 +219,7 @@
     "points": -2.7
   },
   {
+    "projectedPoints": -4.6,
     "teamScores": [
       {
         "wager": "UNDER",
@@ -288,6 +292,7 @@
     "points": -2.7
   },
   {
+    "projectedPoints": -6.4,
     "teamScores": [
       {
         "wager": "UNDER",
@@ -360,6 +365,7 @@
     "points": -3.4
   },
   {
+    "projectedPoints": -10.3,
     "teamScores": [
       {
         "wager": "UNDER",
@@ -432,6 +438,7 @@
     "points": -5.7
   },
   {
+    "projectedPoints": -18.7,
     "teamScores": [
       {
         "wager": "OVER",
@@ -504,6 +511,7 @@
     "points": -9.9
   },
   {
+    "projectedPoints": -36.7,
     "teamScores": [
       {
         "wager": "UNDER",

@@ -84,6 +84,19 @@ class UserStandingsServiceTest {
 				.containsExactly(tuple("Fay", new BigDecimal("0.6")), tuple("Eve", new BigDecimal("0.6")));
 	}
 
+	@Test
+	void projectedFinalAddsUpEachPicksProjection() {
+		teams(team(Team.CELTICS, JUST_UNDER_HALF), team(Team.KNICKS, JUST_OVER_HALF));
+		picks(UserPicksDto.of("Ann", UserPickDto.of(Team.CELTICS, OVER), UserPickDto.of(Team.KNICKS, UNDER)),
+				UserPicksDto.of("Bob", UserPickDto.of(Team.KNICKS, OVER)));
+
+		List<UserStandingDto> standings = service.list();
+
+		// Celtics Over projects +1.2634, Knicks Under −1.6049: Ann −0.34 → −0.3; Bob +1.6
+		assertThat(standings).extracting(UserStandingDto::getUserNickname, UserStandingDto::getProjectedPoints)
+				.containsExactlyInAnyOrder(tuple("Ann", new BigDecimal("-0.3")), tuple("Bob", new BigDecimal("1.6")));
+	}
+
 	private void teams(OverUnderTeamPaceDto... teams) {
 		when(teamPaceService.list()).thenReturn(List.of(teams));
 	}
