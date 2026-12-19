@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 @Service
 public class UserPicksService {
 
-	private static final String USER_PICKS_CSV_PATH = "user-picks-2025.csv";
+	private static final String USER_PICKS_CSV_PATH = "user-picks-2026.csv";
 
 	private List<UserPicksDto> userPicks;
 

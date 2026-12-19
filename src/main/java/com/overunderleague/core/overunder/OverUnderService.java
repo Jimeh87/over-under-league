@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 @Service
 public class OverUnderService {
 
-	private static final String OVER_UNDER_CSV_PATH = "over-under-2025.csv";
+	private static final String OVER_UNDER_CSV_PATH = "over-under-2026.csv";
 
 	private List<OverUnderTeamDto> overUnderList;
 	private Map<Team, OverUnderTeamDto> overUnderByTeam;
