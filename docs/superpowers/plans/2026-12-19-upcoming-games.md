@@ -20,7 +20,9 @@
 - A member's value for a side = sum over all their picks in that game of the move if that side wins. Members appear under every side they have a pick cheering for (both sides → same net under both).
 - `TSNP` call letters display as `TSN+`; other call letters as given; no stations → `null`.
 - Schedule cached 5 minutes per date; standings cache stays 60 minutes.
-- If the schedule can't be fetched, the section shows nothing and the standings still load.
+- If the schedule can't be fetched, the section keeps its header and says "Couldn't load today's games."; the standings still load.
+- Live games show only the period ("Q3", "Half", "End Q3", "OT", "2OT"), shortened server-side; no clock, no auto-refresh.
+- Values stay unrounded (one decimal); no rounding label. Section name stays "Upcoming Games".
 - The page sends the viewer's local date (`YYYY-MM-DD`); times are rendered in the viewer's time zone.
 - Commit trailers: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and `Claude-Session: https://claude.ai/code/session_01Mx4qANgusY2WxExNyvegta`. Never commit `.impeccable/`.
 
@@ -28,7 +30,7 @@
 
 1. A postponed/cancelled/suspended game must not show the red live dot → `toState` test in Task 2 maps those statuses to `SCHEDULED` with their status text.
 2. A member with picks on both teams of one game shows the same net (can be negative) under both teams → Task 3 test `memberOnBothSidesGetsSameNetUnderBoth`.
-3. Bell Media down or returning garbage must not break the page → Task 4 test `scheduleFailureIs503`; Task 5 hides the section on error.
+3. Bell Media down or returning garbage must not break the page → Task 4 test `scheduleFailureIs503`; Task 5 shows the error row while standings load.
 4. A date the feed has no entry for (off-day, All-Star break) → Task 2 test `missingDateKeyMeansNoGames`; UI shows "No games with league picks today."
 5. A malformed `date` query parameter → Task 4 test `badDateIs400`.
 
@@ -89,11 +91,13 @@ Live-game mapping (`statusId` other than 1/4) is inferred, not observed: no game
 @Test void skipsNonRegularSeasonAndUnknownTeams() // inline JSON: one seasonTypeId 2 event, one with seoIdentifier "nope" → empty list
 @Test void toStateMapsStatuses()         // static toState(statusId, status): (1,"Pre-Game")→SCHEDULED; (4,"Final")→FINAL; (4,"Final/OT")→FINAL;
                                          // (2,"3rd Qtr 4:12")→LIVE; (5,"Postponed")→SCHEDULED; (9,"Cancelled")→SCHEDULED; (3,"Suspended")→SCHEDULED
+@Test void shortPeriodForLiveGames()     // static shortPeriod(status): "3rd Qtr 4:12"→"Q3"; "1st Quarter"→"Q1"; "Halftime"→"Half"; "End of 3rd Quarter"→"End Q3";
+                                         // "OT 1:02"→"OT"; "2nd OT"→"2OT"; unrecognised "Delayed"→"Live"
 ```
 
 - [ ] **Step 3: Run** `./mvnw test -Dtest=BellMediaClientNbaScheduleProviderTest` — Expected: compilation failure.
 - [ ] **Step 4: Implement.** Property `app.bellmediaclient.scheduleUrl=https://next-gen.sports.bellmedia.ca/v2/schedule/sports/basketball/leagues/nba?brand=tsn&lang=en&nbDaysOrWeeksToShow=1&grouping={date}`. `findSchedule` uses `restTemplate.exchange(url, GET, null, new ParameterizedTypeReference<Map<String, List<ScheduleEvent>>>() {}, date.toString())`. Provider reads `map.getOrDefault(date.toString(), List.of())`. `toState`: statusId 1 → SCHEDULED; statusId 4 or status starting with "Final" → FINAL; status containing "postpon", "cancel" or "suspend" (case-insensitive) → SCHEDULED; otherwise LIVE. `statusText` = feed `status` for LIVE, FINAL and postponed-type SCHEDULED, else null. Register `"bellMediaSchedule"` via `cacheManager.registerCustomCache(..., Caffeine.newBuilder().expireAfterWrite(5, MINUTES).build())`.
-- [ ] **Step 5: Run** the same command — Expected: 7 tests pass.
+- [ ] **Step 5: Run** the same command — Expected: 8 tests pass. LIVE `statusText` is `shortPeriod(status)`.
 - [ ] **Step 6: Commit** `Read the NBA schedule from Bell Media`.
 
 ### Task 3: Upcoming games service
@@ -123,11 +127,12 @@ Live-game mapping (`statusId` other than 1/4) is inferred, not observed: no game
 @Test void valuesRoundedToTwoDecimals()       // 0.4695... → 0.47
 @Test void sideCarriesWinnerFromFinal()       // FINAL game with homeWon → home.won true, away.won false
 @Test void backersOrderedByValueThenName()
+@Test void gamesOrderedLiveThenScheduledThenFinal() // within each state by startTime
 ```
 
 - [ ] **Step 2: Run** `./mvnw test -Dtest=UpcomingGamesServiceTest` — Expected: compilation failure.
 - [ ] **Step 3: Implement `list(LocalDate)`.** For each game: for each side, a member backs it if any of their picks on `away`/`home` cheers that side; their value = Σ `move(line, wager, pick.team == side's team)` over all their picks on either team, rounded HALF_UP to 2 dp; `picks` lists all their picks in the game. Keep games where either side has backers. Team nicknames from `Team.getNickname()`.
-- [ ] **Step 4: Run** the same command — Expected: 7 tests pass.
+- [ ] **Step 4: Run** the same command — Expected: 8 tests pass.
 - [ ] **Step 5: Commit** `Compute each member's stake in today's games`.
 
 ### Task 4: Endpoint and contract
@@ -142,7 +147,7 @@ Live-game mapping (`statusId` other than 1/4) is inferred, not observed: no game
 - Consumes: `UpcomingGamesService.list(LocalDate)` (Task 3), `NbaScheduleProvider` (Task 2).
 - Produces: `GET /api/upcoming-games?date=YYYY-MM-DD` → `UpcomingGamesDto` JSON; missing `date` → today in `America/Toronto`; unparseable → 400; schedule fetch failure (`RestClientException`) → 503.
 
-- [ ] **Step 1: Write the failing tests** in `ApiContractTest` with `@MockitoBean NbaScheduleProvider`; `StubSchedule.forDate(LocalDate.of(2026, 12, 19))` returns four games covering SCHEDULED, SCHEDULED with "TSN+", LIVE ("Q3 4:12"), FINAL with a winner, using real 2026 picks so at least one game has backers on both sides and one has none:
+- [ ] **Step 1: Write the failing tests** in `ApiContractTest` with `@MockitoBean NbaScheduleProvider`; `StubSchedule.forDate(LocalDate.of(2026, 12, 19))` returns four games covering SCHEDULED, SCHEDULED with "TSN+", LIVE ("Q3 4:12"), FINAL with a winner, using real 2026 picks so at least one game has backers on both sides and one has none (LIVE statusText "Q3"):
 
 ```java
 @Test void upcomingGamesMatchContract()   // GET /api/upcoming-games?date=2026-12-19 → STRICT match upcoming-games.json (pretty-print objects as well as arrays)
@@ -159,21 +164,57 @@ Live-game mapping (`statusId` other than 1/4) is inferred, not observed: no game
 
 **Files:**
 - Create: `src/main/angular/app/service/upcoming-games.service.ts`
-- Modify: `src/main/angular/app/app.component.ts`, `app.component.html`
+- Modify: `src/main/angular/app/app.component.ts`, `app.component.html`, `upcoming-games/upcoming-games.component.{ts,html}`
 - Delete: `src/main/angular/app/upcoming-games/upcoming-games.mock.ts`
 - Commit with the already-built (uncommitted) `upcoming-games/*` component and `service/upcoming-games.interface.ts`
 
 **Interfaces:**
 - Consumes: `GET /api/upcoming-games?date=` (Task 4).
-- Produces: `UpcomingGamesService.getUpcomingGames(date: string): Observable<UpcomingGames>`; `AppComponent.upcomingGames?: UpcomingGames`.
+- Produces: `UpcomingGamesService.getUpcomingGames(date: string): Observable<UpcomingGames>`; `UpcomingGamesComponent` input `state: { status: 'loading' } | { status: 'error' } | { status: 'loaded', upcomingGames: UpcomingGames }` (replaces the `upcomingGames` input).
 
-- [ ] **Step 1:** Service mirrors `UserStandingsService`; `date` is the viewer's local date formatted `YYYY-MM-DD` from `getFullYear/getMonth/getDate` (never `toISOString`, which is UTC).
-- [ ] **Step 2:** `AppComponent` fetches upcoming games alongside standings; on error leaves `upcomingGames` undefined; template renders `<app-upcoming-games>` only when standings are loaded and `upcomingGames` is set. Remove the mock import and file.
+- [ ] **Step 1:** Service mirrors `UserStandingsService`; `date` is the viewer's local date `YYYY-MM-DD` from `getFullYear/getMonth/getDate` (never `toISOString`, which is UTC).
+- [ ] **Step 2:** `AppComponent` requests upcoming games in parallel with standings (neither waits for the other); the section renders once standings are loaded, showing the header plus a `text-sm text-gray-500` row "Loading today's games…" / "Couldn't load today's games." / "No games with league picks today." for loading / error / empty. On `visibilitychange` to visible, if the local date differs from the one fetched, refetch. Remove the mock.
 - [ ] **Step 3: Verify** `npm run build` — Expected: exit 0, no NG warnings.
-- [ ] **Step 4: Verify in a browser** against the real backend (`./mvnw clean package -DskipTests`, run the jar on a free port, ng serve proxied to it): section lists today's real games with stakes; values match a hand calculation for one game; no console errors at 1280px, 390px, 360px; stopping the backend's network access to Bell Media (or pointing `app.bellmediaclient.scheduleUrl` at a dead URL) hides the section while standings still load.
+- [ ] **Step 4: Verify in a browser** against the real backend (`./mvnw clean package -DskipTests`, jar on a free port, ng serve proxied to it): today's real games with stakes; one value matches a hand calculation; a dead `app.bellmediaclient.scheduleUrl` shows the error row while standings load; no console errors at 1280/390/360px.
 - [ ] **Step 5: Commit** `Show Upcoming Games from the live schedule`.
 
-### Task 6: Full verification
+### Task 6: UI review fixes
+
+**Files:**
+- Modify: `upcoming-games/upcoming-games.component.{html,ts}`, `src/main/angular/styles.css`
+- Create: `public/assets/check.svg` (authored: a light single-stroke check, `stroke="currentColor"`, `viewBox="0 0 16 16"`, 1rem, matching the chevrons' weight)
+
+Apply, in one pass (spec "UI review follow-ups"):
+- `<h2>` for the title (same classes) with a right-aligned `Pts if they win` label in the header row; sr-only `points if {team} win` after each value.
+- Each side's names: `role="list"` + `aria-label="If {team} win"`, entries `role="listitem"` (needed because `sm:contents` drops list semantics).
+- Final: check icon (`<app-svg name="check">`, `text-gray-500`, `aria-hidden`) after the winning team plus sr-only "won"/"lost"; losing side text `text-gray-500`; no `text-gray-400` anywhere in the section; broadcast label `text-gray-500`.
+- `.negative-number` → `color: var(--color-red-700)` in `styles.css`.
+- Live: dot stays `bg-red-600`; text `text-gray-900 font-medium`.
+- Pick line `{team} {Over|Under} {winOverUnder}`; pick lines may wrap below `sm` (drop `whitespace-nowrap` there).
+- Colour class from the rounded value; `0.0` → neutral, no sign.
+- Team names `font-semibold text-gray-900`.
+- Status cell fixed width on phones so the team column's left edge matches the standings' name column (measure both in the browser).
+- `nameColumns(game) > 3` → that game uses the stacked layout at every width.
+
+- [ ] **Step 1:** Make the changes; `npm run build` exit 0.
+- [ ] **Step 2: Verify** with screenshots at 1280/390/360/320 using a page with injected stress data (4 backers per side, long names, Final with winner, LIVE "End Q3", value 0.04): no horizontal overflow, no element past the page border; `impeccable detect --json http://localhost:<port>/ --viewport 1280x900` and `390x844` report no low-contrast findings inside `app-upcoming-games`.
+- [ ] **Step 3: Commit** `Upcoming Games: accessibility, contrast and layout fixes from UI review`.
+
+### Task 7: "This is me" highlight
+
+**Files:**
+- Create: `src/main/angular/app/service/me.service.ts`
+- Modify: `upcoming-games/upcoming-games.component.{html,ts}`
+
+**Interfaces:**
+- Produces: `MeService.me: Signal<string | null>`, `MeService.toggle(userNickname: string): void` (localStorage key `overUnderLeague.me`; toggling the current name clears it).
+
+- [ ] **Step 1:** Each member name in Upcoming Games is a `<button type="button">` (styled as text, visible focus ring) that calls `toggle`; `aria-pressed` reflects whether it is "me". The chosen member's entries get `bg-gray-50 rounded` and `text-gray-900`.
+- [ ] **Step 2: Verify** in the browser: tapping a name highlights all that member's entries across games, survives reload, tapping again clears; keyboard Tab + Enter works.
+- [ ] **Step 3: Commit** `Upcoming Games: tap your name to highlight your entries`.
+
+### Task 8: Full verification
 
 - [ ] `./mvnw clean verify` — Expected: BUILD SUCCESS, all tests pass (35 existing + new).
-- [ ] Run the packaged jar; walkthrough (`walkthrough.js`) still reports 8 players / 32 picks and no console errors; screenshot the section on desktop and mobile.
+- [ ] Run the packaged jar; `walkthrough.js` still reports 8 players / 32 picks and no console errors; screenshot the section on desktop and mobile.
+- [ ] Re-run `/impeccable critique` on the section; compare with the first run (23/40).

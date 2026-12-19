@@ -56,7 +56,7 @@ Justin's Under; the 76ers and Pacers are also picked twice).
 - A table in the standings' own style: header row "UPCOMING GAMES · SAT, DEC 19" in the column-
   header style, rows divided by the same grey rules, small (text-sm) type.
 - Each game is one row: status on the left where the standings show rank (start time, TV
-  channel under it; a pulsing red dot and the feed's clock text once live; "Final" when done),
+  channel under it; a pulsing red dot and the period once live; "Final" when done),
   then a two-line scoreboard — away team over home team — with names beside the team they cheer
   for. Each name carries its signed value and, beneath it in small grey, the pick(s) behind it.
 - No expand/collapse. A finished game greys out the losing team and its names.
@@ -65,7 +65,34 @@ Justin's Under; the 76ers and Pacers are also picked twice).
 - If no game today involves a pick (or there are no games), the section says "No games with
   league picks today."
 
+## UI review follow-ups (Impeccable critique, 2026-12-19 — Jim chose "everything", with two calls)
+- **Values stay unrounded with no label about rounding** (Jim: leave it). The standings keep whole numbers.
+- **Live games show only the period** ("Q3", "Half", "End Q3", "OT"), no game clock and no auto-refresh
+  (Jim's call), so a stale page never looks wrong. The server shortens the feed's live status text.
+- Section name stays **Upcoming Games** (Jim named it; the review's "Today's Games" suggestion not applied).
+- Four or more names on one side: that game uses the stacked (phone) layout on wide screens too, so nothing
+  overflows the page.
+- Finished games: winner marked with a small check icon and screen-reader text "won"/"lost"; losing side in
+  gray-500 (not gray-400) so it stays readable; winner team stays near-black.
+- Contrast: TV channel label gray-500; the site-wide negative red becomes Tailwind red-700 (affects the
+  standings too).
+- Live text in dark grey with only the dot red, so red keeps one meaning (negative points).
+- Header gets a right-aligned "Pts if they win" label; each value has screen-reader text "points if <team> win".
+- Semantics: the section title is an `<h2>` (same look); each side's names are a labelled list ("If Bulls win").
+- Error: if the schedule can't be fetched, the section keeps its header and shows "Couldn't load today's games."
+  (replaces "section shows nothing"). Loading: header plus "Loading today's games…". Empty/error/loading rows
+  use the same small text as game rows.
+- Pick line includes the line ("Trail Blazers Under 40.5") and may wrap on phones.
+- Colour comes from the rounded value; a value that rounds to 0.0 is neutral and unsigned.
+- Team names semibold and darkest; member names medium weight.
+- On phones the status column is sized so the team column lines up with the standings' name column.
+- Order: live games first, then upcoming by start time, then finished.
+- A tab left open past midnight reloads the games when you come back to it on a new day.
+- "This is me": tap your name in Upcoming Games to highlight your entries (stored on that device; tap again
+  to clear).
+
 ## Left to the builder (my calls, flag if wrong)
-- If the schedule can't be fetched, the section shows nothing; the standings load as usual.
 - Cache the schedule for 5 minutes per date.
-- Live/final detection from the feed's `statusId`, with its `status` text shown for live games.
+- Live/final detection from the feed's `statusId` (1 pre-game, 4 final; postponed/cancelled/suspended by
+  status text), everything else live.
+- "This is me" highlight: a light grey-50 background and darker name on the chosen person's entries.
