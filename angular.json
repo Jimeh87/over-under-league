@@ -54,7 +54,7 @@
               }
             ],
             "styles": [
-              "src/main/angular/styles.scss"
+              "src/main/angular/styles.css"
             ],
             "scripts": []
           },
@@ -116,7 +116,7 @@
               }
             ],
             "styles": [
-              "src/main/angular/styles.scss"
+              "src/main/angular/styles.css"
             ],
             "scripts": []
           }

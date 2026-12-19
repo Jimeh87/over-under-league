@@ -26,8 +26,8 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/jasmine": "~5.1.0",
-    "autoprefixer": "^10.4.20",
     "istanbul-lib-instrument": "^6.0.3",
     "jasmine-core": "~5.2.0",
     "karma": "~6.4.0",
@@ -35,8 +35,8 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "postcss": "^8.4.47",
-    "tailwindcss": "^3.4.14",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3"
   }
 }
