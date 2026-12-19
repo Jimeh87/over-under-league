@@ -27,7 +27,6 @@ Requires JDK 25 (Spring Boot 4.2; Lombok is wired as an annotation processor in 
 ```bash
 npm start       # Dev server on :4200, proxied to backend at :8080
 npm run build   # Production build (output: dist/overunderleague/browser)
-npm test        # Karma + Jasmine tests (Chrome)
 npm run watch   # Watch mode build
 ```
 
