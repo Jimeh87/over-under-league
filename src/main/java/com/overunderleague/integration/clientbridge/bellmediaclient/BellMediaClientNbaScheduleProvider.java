@@ -9,12 +9,14 @@ import com.overunderleague.integration.bellmediaclient.api.BroadcastStation;
 import com.overunderleague.integration.bellmediaclient.api.ScheduleCompetitor;
 import com.overunderleague.integration.bellmediaclient.api.ScheduleEvent;
 import com.overunderleague.integration.bellmediaclient.api.ScheduleEventDetail;
-import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeParseException;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -24,7 +26,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-@RequiredArgsConstructor
+@Slf4j
 public class BellMediaClientNbaScheduleProvider implements NbaScheduleProvider {
 
 	private static final int REGULAR_SEASON = 1;
@@ -34,29 +36,48 @@ public class BellMediaClientNbaScheduleProvider implements NbaScheduleProvider {
 	private static final Pattern OVERTIME = Pattern.compile("\\b(?:(\\d)(?:st|nd|rd|th)?\\s*)?ot\\b");
 
 	private final BellMediaClient bellMediaClient;
+	private final Clock clock;
+
+	public BellMediaClientNbaScheduleProvider(BellMediaClient bellMediaClient) {
+		this(bellMediaClient, Clock.systemUTC());
+	}
+
+	BellMediaClientNbaScheduleProvider(BellMediaClient bellMediaClient, Clock clock) {
+		this.bellMediaClient = bellMediaClient;
+		this.clock = clock;
+	}
 
 	@Override
 	public List<NbaGame> getGames(LocalDate date) {
-		return bellMediaClient.findSchedule(date)
-				.getOrDefault(date.toString(), List.of())
-				.stream()
+		List<ScheduleEvent> events = bellMediaClient.findSchedule(date).get(date.toString());
+		if (events == null) {
+			return List.of();
+		}
+		Instant now = clock.instant();
+		return events.stream()
+				.filter(Objects::nonNull)
 				.filter(event -> Objects.equals(event.seasonTypeId(), REGULAR_SEASON) && event.event() != null)
 				.map(ScheduleEvent::event)
-				.map(BellMediaClientNbaScheduleProvider::toGame)
+				.map(event -> toGame(event, now))
 				.flatMap(Optional::stream)
 				.sorted(Comparator.comparing(NbaGame::startTime))
 				.toList();
 	}
 
-	private static Optional<NbaGame> toGame(ScheduleEventDetail event) {
+	private static Optional<NbaGame> toGame(ScheduleEventDetail event, Instant now) {
 		Optional<Team> away = team(event.top());
 		Optional<Team> home = team(event.bottom());
-		if (away.isEmpty() || home.isEmpty() || event.dateGMT() == null) {
+		Optional<Instant> startTime = startTime(event.dateGMT());
+		if (away.isEmpty() || home.isEmpty() || startTime.isEmpty()) {
 			return Optional.empty();
 		}
 		GameState state = toState(event.statusId(), event.status());
+		if (state == GameState.LIVE && startTime.get().isAfter(now)) {
+			// An unfamiliar status before tip-off ("Delayed", "TBD", ...) is not a live game
+			state = GameState.SCHEDULED;
+		}
 		return Optional.of(new NbaGame(
-				LocalDateTime.parse(event.dateGMT()).toInstant(ZoneOffset.UTC),
+				startTime.get(),
 				state,
 				statusText(state, event.status()),
 				broadcast(event.broadcastStations()),
@@ -64,6 +85,19 @@ public class BellMediaClientNbaScheduleProvider implements NbaScheduleProvider {
 				home.get(),
 				won(event.top()),
 				won(event.bottom())));
+	}
+
+	/** {@code dateGMT} is UTC without a zone; an unreadable one drops just that game, not the whole day. */
+	private static Optional<Instant> startTime(String dateGMT) {
+		if (dateGMT == null) {
+			return Optional.empty();
+		}
+		try {
+			return Optional.of(LocalDateTime.parse(dateGMT).toInstant(ZoneOffset.UTC));
+		} catch (DateTimeParseException e) {
+			log.warn("Skipping a game with an unreadable start time [{}]", dateGMT);
+			return Optional.empty();
+		}
 	}
 
 	static GameState toState(Integer statusId, String status) {

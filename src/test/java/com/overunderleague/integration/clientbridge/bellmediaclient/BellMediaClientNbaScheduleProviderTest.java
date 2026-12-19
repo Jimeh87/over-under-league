@@ -11,8 +11,10 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestTemplate;
 
+import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import static com.overunderleague.integration.clientbridge.bellmediaclient.BellMediaClientNbaScheduleProvider.shortPeriod;
@@ -117,6 +119,57 @@ class BellMediaClientNbaScheduleProviderTest {
 				""");
 
 		assertThat(provider.getGames(DEC_19)).isEmpty();
+	}
+
+	@Test
+	void malformedEventsAreSkippedNotFatal() {
+		expectJson(DEC_19, """
+				{"2026-12-19": [
+				  null,
+				  {"seasonTypeId": 1, "event": {"dateGMT": "not a time", "status": "Pre-Game", "statusId": 1,
+				    "top": {"seoIdentifier": "orlando-magic"}, "bottom": {"seoIdentifier": "atlanta-hawks"}}},
+				  {"seasonTypeId": 1, "event": {"dateGMT": "2026-12-20T01:00:00", "status": "Pre-Game", "statusId": 1,
+				    "top": {"seoIdentifier": "chicago-bulls"}, "bottom": {"seoIdentifier": "dallas-mavericks"}}}
+				]}
+				""");
+
+		List<NbaGame> games = provider.getGames(DEC_19);
+
+		assertThat(games).extracting(NbaGame::away).containsExactly(Team.BULLS);
+	}
+
+	@Test
+	void nullGamesListMeansNoGames() {
+		expectJson(DEC_19, "{\"2026-12-19\": null}");
+
+		assertThat(provider.getGames(DEC_19)).isEmpty();
+	}
+
+	@Test
+	void gameNotYetStartedIsNeverLive() {
+		RestTemplate restTemplate = new RestTemplate();
+		MockRestServiceServer delayedServer = MockRestServiceServer.bindTo(restTemplate).build();
+		Clock beforeTipOff = Clock.fixed(Instant.parse("2026-12-19T22:00:00Z"), ZoneOffset.UTC);
+		BellMediaClientNbaScheduleProvider clockedProvider = new BellMediaClientNbaScheduleProvider(
+				new BellMediaClient(restTemplate, STANDINGS_URL, SCHEDULE_URL), beforeTipOff);
+		delayedServer.expect(requestTo("https://example.test/v2/schedule?grouping=" + DEC_19))
+				.andRespond(withSuccess("""
+						{"2026-12-19": [
+						  {"seasonTypeId": 1, "event": {"dateGMT": "2026-12-19T23:00:00", "status": "Delayed", "statusId": 2,
+						    "top": {"seoIdentifier": "chicago-bulls"}, "bottom": {"seoIdentifier": "dallas-mavericks"}}},
+						  {"seasonTypeId": 1, "event": {"dateGMT": "2026-12-19T21:00:00", "status": "3rd Qtr 4:12", "statusId": 2,
+						    "top": {"seoIdentifier": "orlando-magic"}, "bottom": {"seoIdentifier": "atlanta-hawks"}}}
+						]}
+						""", MediaType.APPLICATION_JSON));
+
+		List<NbaGame> games = clockedProvider.getGames(DEC_19);
+
+		NbaGame notStarted = find(games, Team.BULLS, Team.MAVERICKS);
+		assertThat(notStarted.state()).isEqualTo(GameState.SCHEDULED);
+		assertThat(notStarted.statusText()).isNull();
+		NbaGame underway = find(games, Team.MAGIC, Team.HAWKS);
+		assertThat(underway.state()).isEqualTo(GameState.LIVE);
+		assertThat(underway.statusText()).isEqualTo("Q3");
 	}
 
 	@Test
