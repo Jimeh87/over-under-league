@@ -19,6 +19,10 @@ public class CacheConfiguration {
 		CaffeineCacheManager cacheManager = new CaffeineCacheManager("nbaStandings", "bellMediaStandings");
 		cacheManager.setCaffeine(Caffeine.newBuilder()
 				.expireAfterWrite(60, TimeUnit.MINUTES));
+		// The schedule changes during games (live, final), so it is refreshed more often; keyed by date
+		cacheManager.registerCustomCache("bellMediaSchedule", Caffeine.newBuilder()
+				.expireAfterWrite(5, TimeUnit.MINUTES)
+				.build());
 		return cacheManager;
 	}
 

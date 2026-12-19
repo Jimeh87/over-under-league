@@ -33,7 +33,7 @@ class BellMediaClientNbaStandingsProviderTest {
 	void setUp() {
 		RestTemplate restTemplate = new RestTemplate();
 		server = MockRestServiceServer.bindTo(restTemplate).build();
-		provider = new BellMediaClientNbaStandingsProvider(new BellMediaClient(restTemplate, URL));
+		provider = new BellMediaClientNbaStandingsProvider(new BellMediaClient(restTemplate, URL, "https://example.test/v2/schedule?grouping={date}"));
 	}
 
 	@Test
