@@ -29,7 +29,7 @@
 1. **JSON from `/api/user-scores`, `/api/over-under-teams` changes under Jackson 3** (Boot 4) — field names, number formatting of `BigDecimal`, enum values, nulls. The Angular page reads these by name; any drift breaks it silently. → contract test, Task 1.
 2. **Deep links / unknown paths stop falling back to `index.html`** (custom `PathResourceResolver` in `MvcConfiguration`) after Spring Framework 7. → contract test case, Task 1.
 3. **`/actuator/health` and `/actuator/info` stop answering** — DigitalOcean health checks depend on them. → contract test case, Task 1.
-4. **Scraping breaks inside the Docker image** (Alpine Chromium vs new Selenium/WebDriverManager). No unit test can cover this. → Docker smoke test, Task 6.
+4. **Live standings stop loading inside the Docker image** — the app now reads the Bell Media JSON feed (`BellMediaClient`, via `RestTemplate`), so Boot 4 / Jackson 3 must still deserialize it and HTTPS must work from the Alpine JRE. `BellMediaClientNbaStandingsProviderTest` covers deserialization against a saved response; the live call in the image is covered by the Docker smoke test, Task 6. (The TSN Chrome scraper stays in the code as an unused fallback; it only needs to keep compiling.)
 5. **Tailwind 4 changes how the page looks** (default border colour, renamed `shadow`/`rounded`/`blur` utilities, font stack). → screenshot comparison, Tasks 4 and 5.
 
 ---
@@ -279,9 +279,9 @@ docker run -d --name oul-upgrade -p 8080:8080 overunderleague:upgrade
 ```
 
 Wait for `curl -sf localhost:8080/actuator/health`, then `curl -s localhost:8080/api/user-scores | python3 -m json.tool | head`.
-Expected: 8 users with real (non-zero) team records — proves Chromium + Selenium scraping works in the image. On failure, `docker logs oul-upgrade`. Then `docker rm -f oul-upgrade`.
+Expected: 8 users with real (non-zero) team records — proves the Bell Media feed is reachable and deserializes in the image. `docker exec oul-upgrade sh -c 'ps aux | grep -c [c]hrom'` prints `0` (no Chrome started). On failure, `docker logs oul-upgrade`. Then `docker rm -f oul-upgrade`.
 
-- [ ] **Step 2: Update `CLAUDE.md`** with the versions above.
+- [ ] **Step 2: Update `CLAUDE.md`** with the versions above, and the data source: standings come from `integration/bellmediaclient` (Bell Media JSON feed behind TSN's standings page), selected in `NbaStandingsProviderConfiguration`; the TSN Selenium scraper is a fallback.
 
 - [ ] **Step 3: Final verification**
 
