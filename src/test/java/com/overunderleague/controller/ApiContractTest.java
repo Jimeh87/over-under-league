@@ -130,7 +130,7 @@ class ApiContractTest {
 	void infoHasBuildVersion() throws Exception {
 		mockMvc.perform(get("/actuator/info"))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.build.version").value("2.1.0"));
+				.andExpect(jsonPath("$.build.version").value("2.2.0"));
 	}
 
 	private String getOk(String path) throws Exception {
