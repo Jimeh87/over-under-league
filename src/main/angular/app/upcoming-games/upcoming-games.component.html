@@ -1,17 +1,17 @@
-<article class="mt-10">
-  <h2 class="px-6 max-[359px]:px-3 pb-3 text-xs font-medium text-gray-500 uppercase">Upcoming Games · {{ day() | date: 'EEE, MMM d' }}</h2>
+<article class="pt-12">
+  <h2 class="px-6 max-[359px]:px-3 pb-3 text-sm font-semibold text-gray-900 uppercase tracking-[0.06em]">Upcoming Games <span class="font-medium text-gray-500">· {{ day() | date: 'EEE, MMM d' }}</span></h2>
   @let current = state();
   @if (current.status === 'loading') {
     <p class="px-6 py-4 text-sm text-gray-500">Loading today's games…</p>
   } @else if (current.status === 'error') {
     <p class="px-6 py-4 text-sm text-gray-500">Couldn't load today's games.</p>
   } @else {
-    <div class="flex flex-col gap-3 px-2.5 pb-3">
+    <div class="border-t border-gray-200">
       @for (game of current.upcomingGames.games; track game.startTime + game.home.teamNickname) {
         @let rows = rowCount(game);
         @let final = game.state === 'FINAL';
-        <section class="border border-gray-200" [attr.aria-label]="game.away.teamNickname + ' at ' + game.home.teamNickname">
-          <div class="flex items-baseline justify-between gap-4 px-3.5 py-1.5 bg-gray-50 border-b border-gray-200 text-sm tabular-nums">
+        <section class="border-b border-gray-200" [attr.aria-label]="game.away.teamNickname + ' at ' + game.home.teamNickname">
+          <div class="flex items-baseline justify-between gap-4 px-6 max-[359px]:px-3 py-1.5 bg-gray-50 border-b border-gray-200 text-sm tabular-nums">
             @switch (game.state) {
               @case ('LIVE') {
                 <span class="flex items-center gap-1.5 font-medium text-gray-900">
@@ -35,9 +35,11 @@
           <div class="grid grid-cols-2">
             @for (side of [game.away, game.home]; track $index) {
               @let lost = final && !side.won;
+              <!-- Outer edges line up with the rest of the page; inner edges sit off the divider. -->
+              @let pad = $index === 0 ? 'pl-6 max-[359px]:pl-3 pr-3.5' : 'pl-3.5 pr-6 max-[359px]:pr-3';
               <div class="grid grid-rows-subgrid pb-3" [class.border-l]="$index === 1" [class.border-gray-200]="$index === 1"
                    [style.grid-row]="'span ' + (rows + 1)">
-                <div class="px-3.5 pt-3 pb-2.5 border-b border-dashed border-gray-200">
+                <div class="pt-3 pb-2.5 border-b border-dashed border-gray-200" [ngClass]="pad">
                   <div class="flex items-center gap-1.5 text-base sm:text-lg font-semibold" [ngClass]="lost ? 'text-gray-500' : 'text-gray-900'">
                     {{ side.teamNickname }}
                     @if (final && side.won) {
@@ -53,7 +55,7 @@
                        [attr.aria-label]="'If ' + side.teamNickname + ' win'">
                     @for (backer of side.backers; track backer.userNickname) {
                       @let isMe = meService.me() === backer.userNickname;
-                      <div role="listitem" class="px-3.5 pt-2">
+                      <div role="listitem" class="pt-2" [ngClass]="pad">
                         <div class="-mx-1.5 px-1.5 py-0.5" [class.bg-gray-100]="isMe">
                           <div class="flex items-baseline gap-1.5 sm:justify-between text-[15px]">
                             <button type="button" class="font-medium cursor-pointer rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
@@ -71,14 +73,14 @@
                     }
                   </div>
                 } @else {
-                  <p class="px-3.5 pt-2.5 text-sm text-gray-500" [style.grid-row]="'span ' + rows">Nobody</p>
+                  <p class="pt-2.5 text-sm text-gray-500" [ngClass]="pad" [style.grid-row]="'span ' + rows">Nobody</p>
                 }
               </div>
             }
           </div>
         </section>
       } @empty {
-        <p class="px-3.5 py-1 text-sm text-gray-500">No games with league picks today.</p>
+        <p class="px-6 max-[359px]:px-3 py-4 text-sm text-gray-500">No games with league picks today.</p>
       }
     </div>
   }
