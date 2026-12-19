@@ -1,8 +1,8 @@
 package com.overunderleague.configuration;
 
 import com.overunderleague.core.standing.NbaStandingsProvider;
-import com.overunderleague.integration.clientbridge.tsnscraper.TsnNbaStandingsScraperProvider;
-import com.overunderleague.integration.tsnscraper.TsnNbaStandingsScraper;
+import com.overunderleague.integration.bellmediaclient.BellMediaClient;
+import com.overunderleague.integration.clientbridge.bellmediaclient.BellMediaClientNbaStandingsProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,8 +10,8 @@ import org.springframework.context.annotation.Configuration;
 public class NbaStandingsProviderConfiguration {
 
 	@Bean
-	public NbaStandingsProvider nbaStandingsProvider(TsnNbaStandingsScraper scraper) {
-		return new TsnNbaStandingsScraperProvider(scraper);
+	public NbaStandingsProvider nbaStandingsProvider(BellMediaClient bellMediaClient) {
+		return new BellMediaClientNbaStandingsProvider(bellMediaClient);
 	}
 
 }

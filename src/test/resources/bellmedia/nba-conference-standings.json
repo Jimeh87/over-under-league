@@ -1,0 +1,2476 @@
+{
+  "id": "STATSCOM:NBA:2026:1:CONFERENCE",
+  "leagueId": 1,
+  "provider": "STATSCOM",
+  "redLines": [
+    6,
+    10
+  ],
+  "season": 2026,
+  "seasonType": "Regular Season",
+  "seasonTypeId": 1,
+  "type": "CONFERENCE",
+  "conferenceStandings": [
+    {
+      "name": "Eastern Conference",
+      "competitorStandings": [
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:2",
+            "competitorId": 2,
+            "name": "Boston Celtics",
+            "shortName": "BOS",
+            "club": "Celtics",
+            "recordOverall": "19-8",
+            "streak": null,
+            "ranking": "1st Atlantic",
+            "rankingFr": "1er Atlantique",
+            "seoIdentifier": "boston-celtics",
+            "place": 1,
+            "seed": 1,
+            "location": "Boston",
+            "primaryColor": "007A33",
+            "provider": "STATSCOM",
+            "secondaryColor": "#ffffff",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Boston",
+            "stateProvince": "MA",
+            "lastUpdate": "2026-12-18T20:47:07.268Z"
+          },
+          "place": 1,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "19"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "8"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".704"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "0.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "1"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "17-3"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "9-2"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "10-6"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "8-2"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "5-0"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W7"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:20",
+            "competitorId": 20,
+            "name": "Philadelphia 76ers",
+            "shortName": "PHI",
+            "club": "76ers",
+            "recordOverall": "19-9",
+            "streak": null,
+            "ranking": "2nd Atlantic",
+            "rankingFr": "2e Atlantique",
+            "seoIdentifier": "philadelphia-76ers",
+            "place": 2,
+            "seed": 2,
+            "location": "Philadelphia",
+            "primaryColor": "006BB6",
+            "provider": "STATSCOM",
+            "secondaryColor": "#ed174d",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.280Z"
+          },
+          "place": 2,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "19"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "9"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".679"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "0.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "2"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "16-7"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "11-5"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "8-4"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "5-5"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "4-1"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:14",
+            "competitorId": 14,
+            "name": "Miami Heat",
+            "shortName": "MIA",
+            "club": "Heat",
+            "recordOverall": "17-9",
+            "streak": null,
+            "ranking": "1st Southeast",
+            "rankingFr": "1er Sud-Est",
+            "seoIdentifier": "miami-heat",
+            "place": 1,
+            "seed": 1,
+            "location": "Miami",
+            "primaryColor": "98002E",
+            "provider": "STATSCOM",
+            "secondaryColor": "#051822",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.296Z"
+          },
+          "place": 3,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "17"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "9"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".654"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "1.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "3"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "12-4"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "10-3"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "7-6"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "7-3"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "3-1"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:1",
+            "competitorId": 1,
+            "name": "Atlanta Hawks",
+            "shortName": "ATL",
+            "club": "Hawks",
+            "recordOverall": "16-10",
+            "streak": null,
+            "ranking": "2nd Southeast",
+            "rankingFr": "2e Sud-Est",
+            "seoIdentifier": "atlanta-hawks",
+            "place": 2,
+            "seed": 2,
+            "location": "Atlanta",
+            "primaryColor": "E03A3E",
+            "provider": "STATSCOM",
+            "secondaryColor": "#ffffff",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Atlanta",
+            "stateProvince": "GA",
+            "lastUpdate": "2026-12-18T20:47:07.297Z"
+          },
+          "place": 4,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "16"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "10"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".615"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "2.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "4"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "13-5"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "6-5"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "10-5"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "6-4"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "5-2"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:8",
+            "competitorId": 8,
+            "name": "Detroit Pistons",
+            "shortName": "DET",
+            "club": "Pistons",
+            "recordOverall": "15-11",
+            "streak": null,
+            "ranking": "1st Central",
+            "rankingFr": "1er Centrale",
+            "seoIdentifier": "detroit-pistons",
+            "place": 1,
+            "seed": 1,
+            "location": "Detroit",
+            "primaryColor": "C8102E",
+            "provider": "STATSCOM",
+            "secondaryColor": "#1d418a",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Detroit",
+            "stateProvince": "MI",
+            "lastUpdate": "2026-12-18T20:47:07.288Z"
+          },
+          "place": 5,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "15"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "11"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".577"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "3.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "5"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "11-9"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "6-7"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "9-4"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "5-5"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "1-1"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L3"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:18",
+            "competitorId": 18,
+            "name": "New York Knicks",
+            "shortName": "NYK",
+            "club": "Knicks",
+            "recordOverall": "15-12",
+            "streak": null,
+            "ranking": "3rd Atlantic",
+            "rankingFr": "3e Atlantique",
+            "seoIdentifier": "new-york-knicks",
+            "place": 3,
+            "seed": 3,
+            "location": "New York",
+            "primaryColor": "006BB6",
+            "provider": "STATSCOM",
+            "secondaryColor": "#f38325",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.282Z"
+          },
+          "place": 6,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "15"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "12"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".556"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "4.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "6"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "11-12"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "7-6"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "8-6"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "4-6"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "3-3"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W2"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:19",
+            "competitorId": 19,
+            "name": "Orlando Magic",
+            "shortName": "ORL",
+            "club": "Magic",
+            "recordOverall": "13-12",
+            "streak": null,
+            "ranking": "3rd Southeast",
+            "rankingFr": "3e Sud-Est",
+            "seoIdentifier": "orlando-magic",
+            "place": 3,
+            "seed": 3,
+            "location": "Orlando",
+            "primaryColor": "0077C0",
+            "provider": "STATSCOM",
+            "secondaryColor": "#ffffff",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.299Z"
+          },
+          "place": 7,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "13"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "12"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".520"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "5.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "7"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "10-9"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "2-8"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "11-4"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "6-4"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "1-3"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:4",
+            "competitorId": 4,
+            "name": "Chicago Bulls",
+            "shortName": "CHI",
+            "club": "Bulls",
+            "recordOverall": "11-15",
+            "streak": null,
+            "ranking": "2nd Central",
+            "rankingFr": "2e Centrale",
+            "seoIdentifier": "chicago-bulls",
+            "place": 2,
+            "seed": 2,
+            "location": "Chicago",
+            "primaryColor": "CE1141",
+            "provider": "STATSCOM",
+            "secondaryColor": "#211f1f",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Chicago",
+            "stateProvince": "IL",
+            "lastUpdate": "2026-12-18T20:47:07.289Z"
+          },
+          "place": 8,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "11"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "15"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".423"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "7.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "8"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "8-13"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "6-9"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "5-6"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "7-3"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "3-2"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:5",
+            "competitorId": 5,
+            "name": "Cleveland Cavaliers",
+            "shortName": "CLE",
+            "club": "Cavaliers",
+            "recordOverall": "11-16",
+            "streak": null,
+            "ranking": "3rd Central",
+            "rankingFr": "3e Centrale",
+            "seoIdentifier": "cleveland-cavaliers",
+            "place": 3,
+            "seed": 3,
+            "location": "Cleveland",
+            "primaryColor": "6F263D",
+            "provider": "STATSCOM",
+            "secondaryColor": "#b4975a",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Cleveland",
+            "stateProvince": "OH",
+            "lastUpdate": "2026-12-18T20:47:07.290Z"
+          },
+          "place": 9,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "11"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "16"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".407"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "8.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "9"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "9-11"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "7-8"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "4-8"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "2-8"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "4-2"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:11",
+            "competitorId": 11,
+            "name": "Indiana Pacers",
+            "shortName": "IND",
+            "club": "Pacers",
+            "recordOverall": "11-16",
+            "streak": null,
+            "ranking": "3rd Central",
+            "rankingFr": "3e Centrale",
+            "seoIdentifier": "indiana-pacers",
+            "place": 3,
+            "seed": 4,
+            "location": "Indiana",
+            "primaryColor": "FDBB30",
+            "provider": "STATSCOM",
+            "secondaryColor": "#012c62",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Indiana",
+            "stateProvince": "IN",
+            "lastUpdate": "2026-12-18T20:47:07.292Z"
+          },
+          "place": 10,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "11"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "16"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".407"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "8.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "9"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "7-11"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "6-7"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "5-8"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "6-4"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "2-3"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:28",
+            "competitorId": 28,
+            "name": "Toronto Raptors",
+            "shortName": "TOR",
+            "club": "Raptors",
+            "recordOverall": "10-16",
+            "streak": null,
+            "ranking": "4th Atlantic",
+            "rankingFr": "4e Atlantique",
+            "seoIdentifier": "toronto-raptors",
+            "place": 4,
+            "seed": 4,
+            "location": "Toronto",
+            "primaryColor": "CE1141",
+            "provider": "STATSCOM",
+            "secondaryColor": "#ffffff",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.284Z"
+          },
+          "place": 11,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "10"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "16"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".385"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "8.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "11"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "8-8"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "5-8"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "5-8"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "4-6"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "1-4"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L3"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:17",
+            "competitorId": 17,
+            "name": "Brooklyn Nets",
+            "shortName": "BKN",
+            "club": "Nets",
+            "recordOverall": "9-17",
+            "streak": null,
+            "ranking": "5th Atlantic",
+            "rankingFr": "5e Atlantique",
+            "seoIdentifier": "brooklyn-nets",
+            "place": 5,
+            "seed": 5,
+            "location": "Brooklyn",
+            "primaryColor": "000000",
+            "provider": "STATSCOM",
+            "lastUpdate": "2026-12-18T20:47:07.286Z"
+          },
+          "place": 12,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "9"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "17"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".346"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "9.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "12"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "6-12"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "2-9"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "7-8"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "6-4"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "0-5"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:27",
+            "competitorId": 27,
+            "name": "Washington Wizards",
+            "shortName": "WAS",
+            "club": "Wizards",
+            "recordOverall": "9-18",
+            "streak": null,
+            "ranking": "4th Southeast",
+            "rankingFr": "4e Sud-Est",
+            "seoIdentifier": "washington-wizards",
+            "place": 4,
+            "seed": 4,
+            "location": "Washington",
+            "primaryColor": "002B5C",
+            "provider": "STATSCOM",
+            "secondaryColor": "#e21737",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.300Z"
+          },
+          "place": 13,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "9"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "18"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".333"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "10.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "13"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "9-15"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "4-8"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "5-10"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "3-7"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "3-7"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L3"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:5312",
+            "competitorId": 5312,
+            "name": "Charlotte Hornets",
+            "shortName": "CHA",
+            "club": "Hornets",
+            "recordOverall": "8-17",
+            "streak": null,
+            "ranking": "5th Southeast",
+            "rankingFr": "5e Sud-Est",
+            "seoIdentifier": "charlotte-hornets",
+            "place": 5,
+            "seed": 5,
+            "location": "Charlotte",
+            "primaryColor": "1D1160",
+            "provider": "STATSCOM",
+            "secondaryColor": "#00788b",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Charlotte",
+            "stateProvince": "NC",
+            "lastUpdate": "2026-12-18T20:47:07.302Z"
+          },
+          "place": 14,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "8"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "17"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".320"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "10.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "14"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "7-13"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "6-8"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "2-9"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "4-6"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "4-3"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W3"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:15",
+            "competitorId": 15,
+            "name": "Milwaukee Bucks",
+            "shortName": "MIL",
+            "club": "Bucks",
+            "recordOverall": "5-23",
+            "streak": null,
+            "ranking": "5th Central",
+            "rankingFr": "5e Centrale",
+            "seoIdentifier": "milwaukee-bucks",
+            "place": 5,
+            "seed": 5,
+            "location": "Milwaukee",
+            "primaryColor": "00471B",
+            "provider": "STATSCOM",
+            "secondaryColor": "#f0ebd4",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.294Z"
+          },
+          "place": 15,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "5"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "23"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".179"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "14.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "15"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "3-15"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "4-10"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "1-13"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "3-7"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "1-3"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Western Conference",
+      "competitorStandings": [
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:24",
+            "competitorId": 24,
+            "name": "San Antonio Spurs",
+            "shortName": "SAS",
+            "club": "Spurs",
+            "recordOverall": "23-5",
+            "streak": null,
+            "ranking": "1st Southwest",
+            "rankingFr": "1er Sud-Ouest",
+            "seoIdentifier": "san-antonio-spurs",
+            "place": 1,
+            "seed": 1,
+            "location": "San Antonio",
+            "primaryColor": "C4CED4",
+            "provider": "STATSCOM",
+            "secondaryColor": "#051822",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.311Z"
+          },
+          "place": 1,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "23"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "5"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".821"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "0.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "1"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "5-2"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "11-3"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "12-2"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "8-2"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "5-1"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W6"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:13",
+            "competitorId": 13,
+            "name": "Los Angeles Lakers",
+            "shortName": "LAL",
+            "club": "Lakers",
+            "recordOverall": "20-6",
+            "streak": null,
+            "ranking": "1st Pacific",
+            "rankingFr": "1er Pacifique",
+            "seoIdentifier": "los-angeles-lakers",
+            "place": 1,
+            "seed": 1,
+            "location": "Los Angeles",
+            "primaryColor": "552583",
+            "provider": "STATSCOM",
+            "secondaryColor": "#fbb826",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.303Z"
+          },
+          "place": 2,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "20"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "6"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".769"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "2.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "2"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "6-0"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "9-3"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "11-3"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "7-3"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "6-1"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W2"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:10",
+            "competitorId": 10,
+            "name": "Houston Rockets",
+            "shortName": "HOU",
+            "club": "Rockets",
+            "recordOverall": "20-7",
+            "streak": null,
+            "ranking": "2nd Southwest",
+            "rankingFr": "2e Sud-Ouest",
+            "seoIdentifier": "houston-rockets",
+            "place": 2,
+            "seed": 2,
+            "location": "Houston",
+            "primaryColor": "CE1141",
+            "provider": "STATSCOM",
+            "secondaryColor": "#24343f",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Houston",
+            "stateProvince": "TX",
+            "lastUpdate": "2026-12-18T20:47:07.313Z"
+          },
+          "place": 3,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "20"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "7"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".741"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "2.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "3"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "9-3"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "14-2"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "6-5"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "8-2"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "2-1"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:16",
+            "competitorId": 16,
+            "name": "Minnesota Timberwolves",
+            "shortName": "MIN",
+            "club": "Timberwolves",
+            "recordOverall": "20-8",
+            "streak": null,
+            "ranking": "1st Northwest",
+            "rankingFr": "1er Nord-Ouest",
+            "seoIdentifier": "minnesota-timberwolves",
+            "place": 1,
+            "seed": 1,
+            "location": "Minnesota",
+            "primaryColor": "0C2340",
+            "provider": "STATSCOM",
+            "secondaryColor": "#9fa2a1",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.320Z"
+          },
+          "place": 4,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "20"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "8"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".714"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "3.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "4"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "5-3"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "10-5"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "10-3"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "7-3"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "6-0"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:29",
+            "competitorId": 29,
+            "name": "Memphis Grizzlies",
+            "shortName": "MEM",
+            "club": "Grizzlies",
+            "recordOverall": "19-9",
+            "streak": null,
+            "ranking": "3rd Southwest",
+            "rankingFr": "3e Sud-Ouest",
+            "seoIdentifier": "memphis-grizzlies",
+            "place": 3,
+            "seed": 3,
+            "location": "Memphis",
+            "primaryColor": "5D76A9",
+            "provider": "STATSCOM",
+            "secondaryColor": "#12173e",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.315Z"
+          },
+          "place": 5,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "19"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "9"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".679"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "4.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "5"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "7-3"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "8-6"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "11-3"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "6-4"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "1-2"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W3"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:22",
+            "competitorId": 22,
+            "name": "Portland Trail Blazers",
+            "shortName": "POR",
+            "club": "Trail Blazers",
+            "recordOverall": "16-11",
+            "streak": null,
+            "ranking": "2nd Northwest",
+            "rankingFr": "2e Nord-Ouest",
+            "seoIdentifier": "portland-trail-blazers",
+            "place": 2,
+            "seed": 2,
+            "location": "Portland",
+            "primaryColor": "E03A3E",
+            "provider": "STATSCOM",
+            "secondaryColor": "#051822",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.321Z"
+          },
+          "place": 6,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "16"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "11"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".593"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "6.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "6"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "3-2"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "7-6"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "9-5"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "5-5"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "5-4"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:6",
+            "competitorId": 6,
+            "name": "Dallas Mavericks",
+            "shortName": "DAL",
+            "club": "Mavericks",
+            "recordOverall": "15-11",
+            "streak": null,
+            "ranking": "4th Southwest",
+            "rankingFr": "4e Sud-Ouest",
+            "seoIdentifier": "dallas-mavericks",
+            "place": 4,
+            "seed": 4,
+            "location": "Dallas",
+            "primaryColor": "00538C",
+            "provider": "STATSCOM",
+            "secondaryColor": "#b9c4c9",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Dallas",
+            "stateProvince": "TX",
+            "lastUpdate": "2026-12-18T20:47:07.316Z"
+          },
+          "place": 7,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "15"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "11"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".577"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "7.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "7"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "6-5"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "9-5"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "6-6"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "6-4"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "1-4"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:7",
+            "competitorId": 7,
+            "name": "Denver Nuggets",
+            "shortName": "DEN",
+            "club": "Nuggets",
+            "recordOverall": "14-11",
+            "streak": null,
+            "ranking": "3rd Northwest",
+            "rankingFr": "3e Nord-Ouest",
+            "seoIdentifier": "denver-nuggets",
+            "place": 3,
+            "seed": 3,
+            "location": "Denver",
+            "primaryColor": "0E2240",
+            "provider": "STATSCOM",
+            "secondaryColor": "#ffc527",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Denver",
+            "stateProvince": "CO",
+            "lastUpdate": "2026-12-18T20:47:07.323Z"
+          },
+          "place": 8,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "14"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "11"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".560"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "7.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "8"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "4-4"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "5-5"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "8-6"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "4-6"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "3-2"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L1"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:25",
+            "competitorId": 25,
+            "name": "Oklahoma City Thunder",
+            "shortName": "OKC",
+            "club": "Thunder",
+            "recordOverall": "14-12",
+            "streak": null,
+            "ranking": "4th Northwest",
+            "rankingFr": "4e Nord-Ouest",
+            "seoIdentifier": "oklahoma-city-thunder",
+            "place": 4,
+            "seed": 4,
+            "location": "Oklahoma City",
+            "primaryColor": "007AC1",
+            "provider": "STATSCOM",
+            "secondaryColor": "#ef3a23",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.325Z"
+          },
+          "place": 9,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "14"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "12"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".538"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "8.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "9"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "5-5"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "8-4"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "6-8"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "4-6"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "1-3"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W3"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:9",
+            "competitorId": 9,
+            "name": "Golden State Warriors",
+            "shortName": "GSW",
+            "club": "Warriors",
+            "recordOverall": "14-12",
+            "streak": null,
+            "ranking": "2nd Pacific",
+            "rankingFr": "2e Pacifique",
+            "seoIdentifier": "golden-state-warriors",
+            "place": 2,
+            "seed": 2,
+            "location": "Golden State",
+            "primaryColor": "006BB6",
+            "provider": "STATSCOM",
+            "secondaryColor": "#fbb826",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Golden State",
+            "stateProvince": "CA",
+            "lastUpdate": "2026-12-18T20:47:07.305Z"
+          },
+          "place": 10,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "14"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "12"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".538"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "8.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "9"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "4-1"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "10-2"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "4-10"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "6-4"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "5-2"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L2"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:21",
+            "competitorId": 21,
+            "name": "Phoenix Suns",
+            "shortName": "PHX",
+            "club": "Suns",
+            "recordOverall": "12-14",
+            "streak": null,
+            "ranking": "3rd Pacific",
+            "rankingFr": "3e Pacifique",
+            "seoIdentifier": "phoenix-suns",
+            "place": 3,
+            "seed": 3,
+            "location": "Phoenix",
+            "primaryColor": "1D1160",
+            "provider": "STATSCOM",
+            "secondaryColor": "#f8a232",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.307Z"
+          },
+          "place": 11,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "12"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "14"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".462"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "10.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "11"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "4-0"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "7-8"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "5-6"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "3-7"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "4-3"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "W2"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:3",
+            "competitorId": 3,
+            "name": "New Orleans Pelicans",
+            "shortName": "NOP",
+            "club": "Pelicans",
+            "recordOverall": "8-20",
+            "streak": null,
+            "ranking": "5th Southwest",
+            "rankingFr": "5e Sud-Ouest",
+            "seoIdentifier": "new-orleans-pelicans",
+            "place": 5,
+            "seed": 5,
+            "location": "New Orleans",
+            "primaryColor": "0C2340",
+            "provider": "STATSCOM",
+            "secondaryColor": "#b5985b",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.318Z"
+          },
+          "place": 12,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "8"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "20"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".286"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "15.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "12"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "1-5"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "4-11"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "4-9"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "3-7"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "1-2"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L2"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:26",
+            "competitorId": 26,
+            "name": "Utah Jazz",
+            "shortName": "UTA",
+            "club": "Jazz",
+            "recordOverall": "7-21",
+            "streak": null,
+            "ranking": "5th Northwest",
+            "rankingFr": "5e Nord-Ouest",
+            "seoIdentifier": "utah-jazz",
+            "place": 5,
+            "seed": 5,
+            "location": "Utah",
+            "primaryColor": "002B5C",
+            "provider": "STATSCOM",
+            "secondaryColor": "#f8a01c",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.326Z"
+          },
+          "place": 13,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "7"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "21"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".250"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "16.0"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "13"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "1-3"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "3-12"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "4-9"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "4-6"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "0-6"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L3"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:12",
+            "competitorId": 12,
+            "name": "Los Angeles Clippers",
+            "shortName": "LAC",
+            "club": "Clippers",
+            "recordOverall": "5-20",
+            "streak": null,
+            "ranking": "4th Pacific",
+            "rankingFr": "4e Pacifique",
+            "seoIdentifier": "los-angeles-clippers",
+            "place": 4,
+            "seed": 4,
+            "location": "Los Angeles",
+            "primaryColor": "C8102E",
+            "provider": "STATSCOM",
+            "secondaryColor": "#1d418a",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "city": "Los Angeles",
+            "stateProvince": "CA",
+            "lastUpdate": "2026-12-18T20:47:07.308Z"
+          },
+          "place": 14,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "5"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "20"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".200"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "16.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "14"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "1-3"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "4-7"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "1-13"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "1-9"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "2-5"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L5"
+            }
+          }
+        },
+        {
+          "competitor": {
+            "id": "STATSCOM:NBA:23",
+            "competitorId": 23,
+            "name": "Sacramento Kings",
+            "shortName": "SAC",
+            "club": "Kings",
+            "recordOverall": "3-22",
+            "streak": null,
+            "ranking": "5th Pacific",
+            "rankingFr": "5e Pacifique",
+            "seoIdentifier": "sacramento-kings",
+            "place": 5,
+            "seed": 5,
+            "location": "Sacramento",
+            "primaryColor": "5A2D81",
+            "provider": "STATSCOM",
+            "secondaryColor": "#63727b",
+            "isDarkMode": null,
+            "isAltMode": null,
+            "lastUpdate": "2026-12-18T20:47:07.310Z"
+          },
+          "place": 15,
+          "stats": {
+            "wins": {
+              "displayName": "Wins",
+              "shortName": "W",
+              "value": "3"
+            },
+            "losses": {
+              "displayName": "Losses",
+              "shortName": "L",
+              "value": "22"
+            },
+            "winningPercentage": {
+              "displayName": "Winning Percentage",
+              "shortName": "Win %",
+              "value": ".120"
+            },
+            "gameBehind": {
+              "displayName": "Games behind",
+              "shortName": "GB",
+              "value": "18.5"
+            },
+            "rank": {
+              "displayName": "Rank",
+              "shortName": "RANK",
+              "value": "15"
+            },
+            "conferenceRecord": {
+              "displayName": "Conference Record",
+              "shortName": "CONF",
+              "value": "1-2"
+            },
+            "homeRecord": {
+              "displayName": "Home Record",
+              "shortName": "HOME",
+              "value": "2-13"
+            },
+            "roadRecord": {
+              "displayName": "Road Record",
+              "shortName": "ROAD",
+              "value": "1-9"
+            },
+            "lastTenGamesRecord": {
+              "displayName": "Last 10 Games Record",
+              "shortName": "L10",
+              "value": "2-8"
+            },
+            "divisionRecord": {
+              "displayName": "Division Record",
+              "shortName": "DIV",
+              "value": "0-6"
+            },
+            "streak": {
+              "displayName": "Streak",
+              "shortName": "STR",
+              "value": "L2"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
